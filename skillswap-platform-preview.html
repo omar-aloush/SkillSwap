@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillSwap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0b57d0;--brand-h:#0842a0;--brand-c:#d3e3fd;--on-brand-c:#041e49;--on-brand:#fff;--brand-50:#f0f4ff;
+--bg:#fff;--bg-2:#f8fafd;--bg-3:#eef2f8;--line:#e3e7ee;--line-2:#c7ccd6;--text:#1f1f1f;--text-2:#474c55;--text-3:#6f7580;
+--gold:#e8a200;--ok:#146c2e;--ok-c:#c4eed0;--warn:#7a5900;--warn-c:#ffe7a8;--err:#b3261e;--err-c:#f9dedc;--hover:rgba(31,31,31,.06);
+--sh-1:0 1px 2px rgba(0,0,0,.08),0 1px 3px 1px rgba(0,0,0,.05);--sh-2:0 2px 6px 2px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.1);
+--sh-3:0 12px 32px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06);--font:'DM Sans',Roboto,Arial,sans-serif}
+[lang=ar]{--font:'IBM Plex Sans Arabic','DM Sans',Tahoma,sans-serif}
+[data-theme=dark]{--brand:#a8c7fa;--brand-h:#d3e3fd;--brand-c:#0842a0;--on-brand-c:#d3e3fd;--on-brand:#062e6f;--brand-50:#1a2232;
+--bg:#131314;--bg-2:#1b1b1d;--bg-3:#26272a;--line:#2f3136;--line-2:#474b53;--text:#e3e3e3;--text-2:#c4c7c5;--text-3:#8e918f;
+--ok:#6dd58c;--ok-c:#0f5223;--warn:#ffd166;--warn-c:#4d3a00;--err:#f2b8b5;--err-c:#601410;--hover:rgba(227,227,227,.08);
+--sh-1:0 1px 2px rgba(0,0,0,.5);--sh-2:0 2px 6px rgba(0,0,0,.5);--sh-3:0 12px 32px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.55 var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none;cursor:pointer}
+.i{width:20px;height:20px;fill:currentColor;flex:none}[dir=rtl] .flip{transform:scaleX(-1)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:24px}.muted{color:var(--text-3)}.small{font-size:13px}.spacer{flex:1}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}[lang=ar] .eyebrow{letter-spacing:0;font-size:13px}
+h1{font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em}h2{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:600;line-height:1.4}[lang=ar] h1,[lang=ar] h2{letter-spacing:0;line-height:1.4}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--line)}.top-in{height:68px;display:flex;align-items:center;gap:8px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em;margin-inline-end:20px;font-family:'DM Sans',sans-serif}.mark{width:34px;height:34px}
+.links{display:flex;gap:4px}.links a{height:40px;display:flex;align-items:center;gap:8px;padding-inline:14px;border-radius:20px;font-weight:500;color:var(--text-2)}
+.links a:hover{background:var(--hover);color:var(--text)}.links a.on{color:var(--brand);background:var(--brand-50)}
+.cnt{min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:var(--on-brand);font-size:11px;font-weight:700;display:grid;place-items:center;padding-inline:6px}
+.msearch{flex:1;max-width:420px;margin-inline:auto;display:flex;align-items:center;gap:10px;height:44px;padding-inline:16px;border-radius:22px;background:var(--bg-3);transition:.15s}
+.msearch:focus-within{background:var(--bg);box-shadow:var(--sh-2)}.msearch input{flex:1;border:0;outline:0;background:none;min-width:0}.msearch .i{color:var(--text-3)}
+.lang{height:40px;display:flex;align-items:center;gap:8px;padding-inline:12px;border-radius:20px;font-weight:500;color:var(--text-2)}
+.lang span{font-family:'IBM Plex Sans Arabic','DM Sans',sans-serif}.lang:hover,.ibtn:hover{background:var(--hover)}
+.ibtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);position:relative}
+.bd{position:absolute;top:3px;inset-inline-end:3px;min-width:18px;height:18px;border-radius:9px;background:#d93025;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding-inline:4px;border:2px solid var(--bg)}
+.balpill{display:flex;align-items:center;gap:6px;height:36px;padding-inline:10px 14px;border:1px solid var(--line);border-radius:18px;font-weight:600;margin-inline:4px}.balpill:hover{background:var(--hover)}
+.coin{width:18px;height:18px}.avbtn{border-radius:50%;padding:2px}
+.avatar{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;user-select:none;font-family:'DM Sans',sans-serif}
+.menu{position:absolute;top:62px;inset-inline-end:0;width:360px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-3);padding:8px;z-index:50;animation:drop .14s ease-out}
+.mi{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;width:100%;text-align:start}.mi:hover{background:var(--hover)}
+.mi .i{color:var(--text-3)}.mh{padding:10px 12px 6px;font-weight:600}.msep{height:1px;background:var(--line);margin:6px 0}
+.ud{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding-inline:20px;border-radius:20px;font-weight:600;font-size:14px;border:1px solid var(--line-2);color:var(--brand);transition:background .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{background:var(--brand-50)}.btn:active{transform:scale(.98)}
+.btn.filled{background:var(--brand);border-color:transparent;color:var(--on-brand)}.btn.filled:hover{background:var(--brand-h);box-shadow:var(--sh-1)}
+.btn.tonal{background:var(--brand-c);color:var(--on-brand-c);border-color:transparent}.btn.text{border-color:transparent;padding-inline:12px}
+.btn.danger{color:var(--err)}.btn.danger:hover{background:var(--err-c)}.btn.white{background:#fff;color:#0b57d0;border:0}
+.btn.lg{height:48px;padding-inline:28px;border-radius:24px;font-size:15px}.btn.sm{height:34px;padding-inline:14px;font-size:13px}.btn.block{width:100%}
+.btn[disabled]{background:var(--bg-3);color:var(--text-3);border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}.btn .i{width:18px;height:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:14px;border:1px solid var(--line-2);border-radius:10px;font-size:14px;font-weight:500;color:var(--text-2);background:var(--bg);white-space:nowrap}
+.chip:hover{background:var(--hover)}.chip.on{background:var(--brand-c);color:var(--on-brand-c);border-color:transparent}.chip.sm{height:32px;border-radius:16px;font-size:13px}.chip .i{width:18px;height:18px}
+.hero{background:linear-gradient(180deg,var(--brand-50),var(--bg));padding:56px 0 32px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:54px;line-height:1.08;margin:12px 0 16px}[lang=ar] .hero h1{font-size:48px;line-height:1.35}.hl{color:var(--brand)}
+.lead{font-size:18px;color:var(--text-2);max-width:560px}
+.bigsearch{margin-top:28px;display:flex;align-items:center;gap:12px;height:64px;padding-inline:20px 8px;background:var(--bg);border:1px solid var(--line);border-radius:32px;box-shadow:var(--sh-2);max-width:620px}
+.bigsearch:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%,transparent),var(--sh-2)}
+.bigsearch input{flex:1;border:0;outline:0;background:none;font-size:17px;min-width:0}.bigsearch>.i{color:var(--text-3);width:24px;height:24px}
+.popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;color:var(--text-3);font-size:14px}
+.hero-art{position:relative;height:430px}
+.hero-art::before{content:'';position:absolute;inset:30px 40px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 18%,transparent),transparent)}
+.art-card{position:absolute;top:24px;inset-inline-start:60px;width:300px;background:var(--bg);border-radius:20px;box-shadow:var(--sh-3);overflow:hidden;animation:float 7s ease-in-out infinite}
+.art-card .cover{height:150px}
+.art-pill{position:absolute;display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:16px;padding:12px 16px;box-shadow:var(--sh-3);font-size:14px}
+.a2{bottom:70px;inset-inline-start:0;animation:float 7s ease-in-out -2s infinite}.a3{top:70px;inset-inline-end:0;animation:float 7s ease-in-out -4s infinite}
+.a4{bottom:8px;inset-inline-end:24px;animation:float 7s ease-in-out -5s infinite}
+.okd{width:36px;height:36px;border-radius:50%;background:var(--ok-c);color:var(--ok);display:grid;place-items:center}
+@keyframes float{50%{transform:translateY(-8px)}}
+.stack{display:flex;align-items:center}.stack .avatar{border:2px solid var(--bg);margin-inline-start:-10px}.stack .avatar:first-child{margin-inline-start:0}
+.stack span{margin-inline-start:10px;font-weight:600;font-size:13px;color:var(--text-2)}
+.nextbar{display:flex;align-items:center;gap:20px;margin-top:8px;padding:16px 20px;border:1px solid var(--line);border-radius:20px;background:var(--bg);box-shadow:var(--sh-1)}
+.dbox{width:64px;flex:none;text-align:center;border-radius:14px;background:var(--brand-50);padding:8px 0;color:var(--brand)}
+.dbox span{font-size:12px;font-weight:600}.dbox b{display:block;font-size:26px;line-height:1.1}.dbox i{font-style:normal;font-size:12px}
+.sec{padding-top:56px}.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.sec-h p{margin-top:4px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ctile{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:16px;text-align:start;transition:.18s;background:var(--bg)}
+.ctile:hover{border-color:transparent;box-shadow:var(--sh-2);transform:translateY(-2px)}.ctile b{display:block;font-weight:600}.ctile small{font-size:13px;color:var(--text-3)}
+.cic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:hsl(var(--h) 80% 94%);color:hsl(var(--h) 65% 35%);flex:none}
+[data-theme=dark] .cic{background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 70% 75%)}.cic .i{width:24px;height:24px}.cic.sm{width:40px;height:40px;border-radius:12px}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ocard{border-radius:18px;overflow:hidden;cursor:pointer;background:var(--bg);border:1px solid var(--line);transition:box-shadow .2s,transform .2s,border-color .2s;display:flex;flex-direction:column}
+.ocard:hover{box-shadow:var(--sh-3);transform:translateY(-3px);border-color:transparent}
+.cover{position:relative;height:132px;background:linear-gradient(135deg,hsl(var(--h) 85% 93%),hsl(calc(var(--h) + 40) 75% 85%));overflow:hidden}
+[data-theme=dark] .cover{background:linear-gradient(135deg,hsl(var(--h) 35% 20%),hsl(calc(var(--h) + 40) 35% 28%))}
+.cover .big{position:absolute;width:124px;height:124px;inset-inline-end:-14px;bottom:-26px;color:hsl(var(--h) 60% 38%);opacity:.22;transform:rotate(-12deg)}
+[data-theme=dark] .cover .big{color:hsl(var(--h) 70% 80%)}
+.cover::after{content:'';position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.35);top:-80px;inset-inline-start:-60px}[data-theme=dark] .cover::after{background:rgba(255,255,255,.06)}
+.lvl{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.92);color:#1f1f1f;font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;z-index:1}
+.fav{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1f1f1f;z-index:1;transition:transform .15s}
+.fav.on{color:#d93025}.fav:hover{transform:scale(1.08)}
+.ob{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--text-2);min-width:0}.vf{width:16px;height:16px;color:var(--brand)}
+.ob h3{font-size:17px;margin-top:2px}.meta{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-3);flex-wrap:wrap}
+.dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.rt{display:inline-flex;align-items:center;gap:4px;color:var(--text-3)}.rt .i{width:16px;height:16px;color:var(--gold)}.rt b{font-weight:600;color:var(--text)}
+.of{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:6px;font-size:13.5px;border-top:1px solid var(--line)}
+.cr{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--text);font-size:15px;align-self:center}
+.how{margin-top:64px;background:var(--bg-2);padding:56px 0;border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px}.step p{color:var(--text-2);margin-top:8px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--brand-c);color:var(--on-brand-c);display:grid;place-items:center;font-weight:700;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stats div{padding:28px;border-inline-end:1px solid var(--line)}.stats div:last-child{border:0}.stats b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.cta{display:flex;align-items:center;gap:24px;padding:36px 40px;border-radius:24px;background:linear-gradient(120deg,#0b57d0,#0842a0 70%,#062e6f);color:#fff;position:relative;overflow:hidden}
+.cta::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);inset-inline-end:-80px;top:-120px}
+.cta p{opacity:.85;margin-top:6px}
+footer{margin-top:80px;border-top:1px solid var(--line);background:var(--bg-2);padding:48px 0 32px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}.fgrid h4{font-size:14px;margin-bottom:12px}.fgrid a.brand{display:flex}.fgrid a{display:block;color:var(--text-2);font-size:14px;padding:4px 0}.fgrid a:hover{color:var(--brand)}
+.fbot{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--text-3);font-size:13px;flex-wrap:wrap}
+.page{padding-top:28px}.crumbs{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text-3);margin-bottom:12px}
+.crumbs a:hover{color:var(--brand);text-decoration:underline}.crumbs .i{width:16px;height:16px}
+.catbar{display:flex;gap:8px;overflow-x:auto;padding:20px 0 4px;scrollbar-width:none}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.fsel{height:36px;border:1px solid var(--line-2);border-radius:10px;padding-inline:10px;background:var(--bg);font-size:14px;font-weight:500;color:var(--text-2);cursor:pointer}
+.fsel.on{background:var(--brand-c);color:var(--on-brand-c);border-color:transparent}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:start}
+.ph{display:flex;gap:24px;align-items:flex-start}.ph-t{flex:1;min-width:0}.ph h1{font-size:32px;display:flex;align-items:center;gap:8px}.ph h1 .vf{width:26px;height:26px}
+.head{font-size:17px;color:var(--text-2);margin:4px 0 10px}
+.facts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--text-2);font-size:14px;margin-top:6px}.facts .i{width:18px;height:18px;color:var(--text-3)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:18px}
+.bdg{display:flex;gap:12px}.bdg .i{color:var(--brand);width:24px;height:24px}.bdg b{display:block;font-size:14px}.bdg span{font-size:13px;color:var(--text-3)}
+.psec{padding:28px 0;border-top:1px solid var(--line)}.psec>h2{margin-bottom:16px}.psec>p{color:var(--text-2);font-size:16px;line-height:1.75}
+.olist{display:grid;gap:10px}
+.orow{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-align:start;transition:.15s;width:100%}
+.orow:hover{background:var(--bg-2)}.orow.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:var(--brand-50)}
+.ot{flex:1;display:flex;flex-direction:column;min-width:0}.rdot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);flex:none}.orow.on .rdot{border:6px solid var(--brand)}
+.rv-h{display:flex;align-items:center;gap:16px;margin-bottom:20px}.rv-h .rt{font-size:16px}
+.rv-grid{display:grid;grid-template-columns:200px 1fr;gap:36px}
+.dist div{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2);margin-bottom:10px}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--bg-3);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.rv{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.rv:last-child{border:0;margin:0}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.rv p{font-size:15px;color:var(--text-2);line-height:1.65}
+.rvs{display:inline-flex;gap:1px;color:var(--gold)}.rvs .i{width:14px;height:14px}.rvs .off{color:var(--line-2)}
+.book{position:sticky;top:88px}.bcard{border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--sh-3);background:var(--bg)}
+.b-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.b-top .cr{font-size:24px}
+.b-skill{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--bg-2);margin:18px 0 4px}
+.b-lbl{font-size:13px;font-weight:600;margin:18px 0 10px;display:flex;gap:6px;align-items:baseline;justify-content:space-between}
+.dstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dpill{flex:none;width:58px;padding:8px 0;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center}
+.dpill span{font-size:12px;color:var(--text-3)}.dpill b{font-size:18px;line-height:1.35}.dpill i{font-style:normal;font-size:11px;color:var(--text-3)}
+.dpill:hover{border-color:var(--line-2);background:var(--bg-2)}.dpill.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.dpill.on span,.dpill.on i{color:inherit;opacity:.85}.dpill[disabled]{opacity:.35;cursor:default;background:none}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tchip{min-height:48px;border:1px solid var(--line-2);border-radius:12px;font-weight:600;font-size:14px;color:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.tchip:hover{background:var(--brand-50)}.tchip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.tchip[disabled]{color:var(--text-3);background:var(--bg-2);border-color:transparent;cursor:default}.tchip small{font-size:11px;font-weight:500}
+.b-sum{margin:20px 0 16px;border-top:1px solid var(--line);padding-top:10px}.b-sum div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px;color:var(--text-2)}
+.b-sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;color:var(--text);font-weight:600}
+.warnbox{background:var(--err-c);color:var(--err);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:12px}
+.b-note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--text-3);margin-top:12px}.b-note .i{width:16px;height:16px;margin-top:2px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0}
+.tabs button{position:relative;height:48px;padding-inline:16px;font-weight:600;color:var(--text-3);display:flex;align-items:center;gap:8px}
+.tabs button:hover{color:var(--text)}.tabs button.on{color:var(--brand)}
+.tabs button.on::after{content:'';position:absolute;inset-inline:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+.tabs .n{background:var(--bg-3);color:var(--text-2);border-radius:10px;padding:0 8px;font-size:12px;line-height:20px}
+.slist{display:grid;gap:12px}
+.sitem{display:flex;align-items:center;gap:20px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);transition:box-shadow .15s}.sitem:hover{box-shadow:var(--sh-1)}
+.sbody{flex:1;min-width:0}.sbody h3{font-size:17px;margin:2px 0 6px}.sbody .who a{color:var(--text);font-weight:600}.sbody .who a:hover{color:var(--brand)}
+.sinfo{display:flex;align-items:center;gap:6px;color:var(--text-3);font-size:13.5px;margin-top:6px}.sinfo .i{width:16px;height:16px}
+.sact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.status{display:inline-flex;align-items:center;height:26px;padding-inline:10px;border-radius:13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.s-Pending{background:var(--warn-c);color:var(--warn)}.s-Accepted{background:var(--brand-c);color:var(--on-brand-c)}.s-Completed{background:var(--ok-c);color:var(--ok)}
+.s-Declined,.s-Cancelled{background:var(--bg-3);color:var(--text-3)}
+.empty{text-align:center;padding:56px 24px;border:1px dashed var(--line-2);border-radius:20px}
+.ei{width:64px;height:64px;border-radius:50%;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;margin:0 auto 16px}.ei .i{width:30px;height:30px}
+.empty p{color:var(--text-3);margin:6px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:20px 22px}.kpi .l{color:var(--text-3);font-size:14px}.kpi b{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:700;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}.panel+.panel{margin-top:24px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.panel-h h2{font-size:18px}
+.row{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.grow{flex:1;min-width:0}
+.pad{padding:24px}
+.wal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:24px}
+.balcard{border-radius:20px;padding:24px;background:linear-gradient(135deg,#0b57d0,#0842a0);color:#fff;position:relative;overflow:hidden}
+.balcard::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);top:-90px;inset-inline-end:-60px}
+.balcard b{font-size:46px;display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.2;margin-top:4px}.balcard .coin{width:34px;height:34px}
+.table{width:100%;border-collapse:collapse}.table th{text-align:start;font-size:12.5px;font-weight:600;color:var(--text-3);padding:12px 20px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.table td{padding:14px 20px;border-bottom:1px solid var(--line);font-size:14.5px}.table tr:last-child td{border:0}.table .end{text-align:end}
+.pos{color:var(--ok);font-weight:700}.neg{font-weight:700}
+.hc{display:flex;gap:12px;padding:14px 20px;color:var(--text-2)}.hc .i{color:var(--ok)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:60;animation:fade .15s}
+.dialog{position:fixed;z-index:61;inset-inline:0;margin-inline:auto;top:50%;transform:translateY(-50%);width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;background:var(--bg);border-radius:28px;padding:28px;box-shadow:var(--sh-3);animation:pop .22s cubic-bezier(.2,0,0,1)}
+.dialog h2{margin-bottom:6px}.d-act{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.center{text-align:center}
+.field{margin-top:16px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text-2)}
+.inp{width:100%;height:48px;border:1px solid var(--line-2);border-radius:12px;padding-inline:14px;background:var(--bg);outline:0}textarea.inp{height:110px;padding-block:12px;resize:vertical}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}.inp.bad{border-color:var(--err)}
+.err{color:var(--err);font-size:12.5px;margin-top:4px}.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.okbig{width:72px;height:72px;border-radius:50%;background:var(--ok-c);color:var(--ok);display:grid;place-items:center;margin:4px auto 16px}.okbig .i{width:36px;height:36px}
+.sumbox{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:20px;display:flex;gap:14px;align-items:center;text-align:start}
+.spick{display:flex;gap:6px;justify-content:center;margin:18px 0 4px}.spick button{color:var(--line-2);transition:transform .1s}.spick button.on{color:var(--gold)}.spick button:hover{transform:scale(1.1)}.spick .i{width:40px;height:40px}
+.snack{position:fixed;bottom:24px;inset-inline-start:24px;z-index:70;background:#1f1f1f;color:#f2f2f2;border-radius:12px;min-height:52px;display:flex;align-items:center;gap:20px;padding-inline:18px 8px;box-shadow:var(--sh-3);animation:up .2s ease-out;max-width:calc(100vw - 48px)}
+[data-theme=dark] .snack{background:#e3e3e3;color:#1f1f1f}.snack button{color:#a8c7fa;font-weight:600;padding:8px 12px;border-radius:8px}[data-theme=dark] .snack button{color:#0b57d0}
+@keyframes pop{from{opacity:0;transform:translateY(-47%) scale(.97)}}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}@keyframes fade{from{opacity:0}}
+main{animation:fade .25s ease-out}.bnav{display:none}
+@media (max-width:1100px){.ogrid{grid-template-columns:repeat(3,1fr)}.prof{grid-template-columns:minmax(0,1fr) 360px;gap:32px}}
+@media (max-width:900px){.links,.msearch,.lang span{display:none}.hero-in,.steps,.kpis,.wal,.two,.prof,.rv-grid,.badges{grid-template-columns:1fr}.hero-art{display:none}
+.hero h1,[lang=ar] .hero h1{font-size:38px}.cgrid,.ogrid,.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:1px solid var(--line)}.book{position:static}.fgrid{grid-template-columns:1fr 1fr}
+.sitem{flex-wrap:wrap}.sact{width:100%;justify-content:flex-start}.top-in .spacer{flex:1}
+.bnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:45;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--text-3);padding:6px 0}.bnav a.on{color:var(--brand)}
+body{padding-bottom:68px}.snack{bottom:84px}.menu{width:calc(100vw - 32px)}}
+@media (max-width:560px){.ogrid,.cgrid{grid-template-columns:1fr}.wrap{padding-inline:16px}.hero h1,[lang=ar] .hero h1{font-size:32px}.bigsearch{height:56px}.bigsearch .btn{padding-inline:16px}.ph{flex-direction:column}.balpill{display:none}.cta{flex-direction:column;align-items:flex-start;padding:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- brand + 3D layer ---------- */
+:root{--gold-1:#ffe27a;--gold:#f6b400;--mint:#1ea672;--coral:#ff6b57;--dir:1}[dir=rtl]{--dir:-1}
+.hero{position:relative;background:radial-gradient(700px 420px at 88% 18%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),radial-gradient(520px 300px at 8% 0%,rgba(246,180,0,.14),transparent 70%),linear-gradient(180deg,var(--brand-50),var(--bg))}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--text) 10%,transparent) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero-in{position:relative}
+.art3d{perspective:1200px}.art3d .layer{position:absolute;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.l0{inset:-10px;display:grid;place-items:center;transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-14px),0)}
+.l0 .orb{animation:float 10s ease-in-out infinite;filter:drop-shadow(0 40px 50px rgba(11,87,208,.35))}
+.hero-img{width:112%;max-width:none;height:auto;filter:drop-shadow(0 30px 40px rgba(11,87,208,.22));animation:float 10s ease-in-out infinite}
+.l1{transform:translate3d(calc(var(--mx,0)*22px),calc(var(--my,0)*22px),0)}.cube1{top:6px;inset-inline-end:70px}.cube2{bottom:40px;inset-inline-start:30px}
+.l1 svg{animation:bob 8s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}.cube2 svg{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+.l2{top:30px;inset-inline-start:70px;transform:rotateY(calc(var(--dir)*-14deg + var(--mx,0)*10deg)) rotateX(calc(7deg - var(--my,0)*10deg));transform-style:preserve-3d}
+.l2 .art-card{position:relative;top:auto;inset-inline-start:auto}
+.l3{bottom:46px;inset-inline-end:40px;width:150px;height:120px;transform:translate3d(calc(var(--mx,0)*30px),calc(var(--my,0)*30px),0)}
+.l3 svg{position:absolute;filter:drop-shadow(0 14px 14px rgba(154,92,0,.35));animation:bob 7s ease-in-out infinite}
+.l3 svg:nth-child(1){inset-inline-start:0;bottom:0}.l3 svg:nth-child(2){inset-inline-start:62px;bottom:34px;animation-delay:-2s}.l3 svg:nth-child(3){inset-inline-start:20px;bottom:70px;animation-delay:-4s}
+.art-pill{z-index:3;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.ic3{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none;color:#fff;
+ background:linear-gradient(145deg,hsl(var(--h) 95% 72%),hsl(var(--h) 78% 46%));transform:rotate(-8deg);transition:transform .25s cubic-bezier(.2,0,0,1);
+ box-shadow:inset 0 -6px 10px rgba(0,0,0,.2),inset 0 6px 8px rgba(255,255,255,.55),0 12px 20px -6px hsl(var(--h) 70% 40% / .55)}
+.ic3 .i{width:28px;height:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.ic3.lg{position:absolute;width:76px;height:76px;border-radius:22px;inset-inline-end:22px;bottom:18px;z-index:1}.ic3.lg .i{width:38px;height:38px}
+.ic3.xl{width:96px;height:96px;border-radius:28px}.ic3.xl .i{width:46px;height:46px}
+.ic3.img{background:none;box-shadow:none;transform:none}.ic3.img img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.ctile{flex-direction:column;align-items:flex-start;gap:16px;padding:22px;min-height:168px;position:relative;overflow:hidden}
+.ctile::after{content:'';position:absolute;width:140px;height:140px;border-radius:50%;inset-inline-end:-50px;top:-50px;background:hsl(var(--h) 90% 60% / .1)}
+.ctile:hover .ic3{transform:rotate(0) scale(1.08)}
+.ocard:hover .ic3.lg{transform:rotate(0) translateY(-4px) scale(1.05)}
+.cover .big-img{position:absolute;width:118px;height:118px;object-fit:contain;inset-inline-end:10px;bottom:4px;z-index:1;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2));transition:transform .25s}
+.ocard:hover .big-img{transform:translateY(-4px) rotate(-4deg)}
+.step{position:relative;overflow:hidden}.step-art{height:150px;display:grid;place-items:center;margin:-8px -8px 12px;border-radius:16px;background:radial-gradient(circle at 50% 60%,hsl(var(--h) 90% 60% / .16),transparent 65%);position:relative}
+.step-art img{height:150px;width:auto;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.15))}.step-art .coin3d{position:absolute;inset-inline-end:28%;bottom:18px}
+.step .num{position:absolute;top:20px;inset-inline-start:20px;width:32px;height:32px;font-size:13px;margin:0;z-index:1}
+.cta-art{position:relative;width:200px;height:130px;flex:none;z-index:1}.cta-art img{position:absolute;inset:-40px -10px;width:calc(100% + 20px);height:auto;object-fit:contain}
+.cta-art svg{position:absolute;filter:drop-shadow(0 14px 16px rgba(0,0,0,.3))}
+.bal-art{position:absolute;inset-inline-end:18px;bottom:14px;z-index:1;filter:drop-shadow(0 16px 18px rgba(0,0,0,.3));animation:bob 8s ease-in-out infinite}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.ei.img{width:auto;height:auto;background:none}.ei.img img{width:180px;height:auto}
+.mark{filter:drop-shadow(0 4px 8px rgba(11,87,208,.3))}
+/* brand page */
+.bhero{border-radius:28px;padding:56px;background:radial-gradient(500px 300px at 85% 30%,rgba(255,255,255,.18),transparent 70%),linear-gradient(135deg,#1f6bf0,#0842a0 60%,#062e6f);color:#fff;display:flex;align-items:center;gap:40px;overflow:hidden;position:relative}
+.bhero .mark{width:120px;height:120px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}.bhero h1{font-size:56px}.bhero p{opacity:.85;font-size:20px;margin-top:6px}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.bsec{padding-top:48px}.bsec>h2{margin-bottom:6px}.bsec>p{color:var(--text-2);margin-bottom:20px;max-width:720px}
+.btile{border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;place-items:center;gap:12px;min-height:180px}
+.btile.dark{background:#0f1a2e;border-color:#0f1a2e;color:#fff}.btile.blue{background:#0b57d0;color:#fff;border-color:#0b57d0}
+.btile .wm{display:flex;align-items:center;gap:12px;font:700 28px 'DM Sans',sans-serif;letter-spacing:-.02em}.btile .wm .mark{width:48px;height:48px}
+.sw{border-radius:20px;overflow:hidden;border:1px solid var(--line);text-align:start;cursor:pointer;transition:transform .15s}.sw:hover{transform:translateY(-2px)}
+.sw i{display:block;height:110px}.sw div{padding:14px 16px}.sw b{display:block}.sw span{font:500 13px ui-monospace,Menlo,monospace;color:var(--text-3)}
+.tyrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ty{border:1px solid var(--line);border-radius:20px;padding:28px}.ty .big{font-size:88px;line-height:1;font-weight:700}
+.ty .w{display:flex;gap:16px;margin-top:16px;color:var(--text-2);flex-wrap:wrap}
+.s3d{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;padding:36px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 50% 40%,var(--brand-50),var(--bg) 70%)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.rule{border:1px solid var(--line);border-radius:16px;padding:18px}.rule b{display:flex;gap:8px;align-items:center}.rule .i{color:var(--mint)}.rule.no .i{color:var(--coral)}
+@media (max-width:900px){.bgrid{grid-template-columns:repeat(2,1fr)}.tyrow,.rules{grid-template-columns:1fr}.bhero{flex-direction:column;align-items:flex-start;padding:32px}.bhero h1{font-size:40px}.cta-art{display:none}}
+.fgrid a.brand{display:flex}
+
+.brand .wordmark{height:34px;width:auto;display:block}footer .brand .wordmark{height:30px}
+[data-theme=dark] .brand .wordmark,.btile.dark img,.btile.blue img{filter:drop-shadow(0 0 1px rgba(255,255,255,.6)) brightness(1.15)}
+.cover.has-photo{background:var(--bg-3)}.cover.has-photo::after{display:none}
+.cover .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,0,0,1)}
+.ocard:hover .cover .photo{transform:scale(1.06)}.ocard .cover{height:150px}
+.b-cover{margin:-24px -24px 18px;height:150px;border-radius:22px 22px 0 0;overflow:hidden}.b-cover .photo{width:100%;height:100%;object-fit:cover;display:block}
+.thumb{width:72px;height:48px;border-radius:10px;overflow:hidden;flex:none;background:var(--bg-3)}.thumb .photo{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.lg{width:112px;height:72px;border-radius:14px}
+.hero-art .hero-img{position:relative;width:118%;margin-inline-start:-9%}
+@media (max-width:900px){.thumb.lg{display:none}}
+.ic3.img{width:72px;height:72px;overflow:visible}.ic3.img img{width:128px;height:128px;max-width:none;margin:-28px}
+.ctile .ic3.img{margin:4px 0 0 0}.s3d .ic3.img{width:96px;height:96px}.s3d .ic3.img img{width:150px;height:150px;margin:-27px}
+.hero .a2{bottom:24px}.hero .a4{bottom:-6px}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="ov"></div>
+<script>
+/* Material icon paths (inlined so the file works offline) */
+const P={
+search:'M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+bell:'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z',
+globe:'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.08 16zm2.95-8H5.08a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z',
+chev:'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
+star:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
+fav:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+favo:'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z',
+verified:'M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z',
+check:'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+clock:'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
+video:'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z',
+link:'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
+place:'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z',
+school:'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z',
+shield:'M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
+add:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+close:'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+edit:'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
+del:'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
+swap:'M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z',
+moon:'M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z',
+person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+logout:'M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z',
+wallet:'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+explore:'M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z',
+home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+event:'M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z',
+code:'M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
+palette:'M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+translate:'M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z',
+music:'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
+business:'M10 16v-1H3.01L3 19c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2v-4h-7v1h-4zm10-9h-4.01V5l-2-2h-4l-2 2v2H4c-1.1 0-2 .9-2 2v3c0 1.11.89 2 2 2h6v-2h4v2h6c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-6 0h-4V5h4v2z',
+food:'M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z',
+fitness:'M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z',
+camera:'M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const COIN=`<svg class="i coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6b400"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.8"/></svg>`;
+const MARK=`<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset=".55" stop-color="#1f6bf0"/><stop offset="1" stop-color="#0a3fb0"/></linearGradient><linearGradient id="mh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="1" y="3" width="38" height="36" rx="11" fill="#062e6f" opacity=".45"/><rect x="1" y="1" width="38" height="36" rx="11" fill="url(#mg)"/><rect x="4" y="3" width="32" height="13" rx="7" fill="url(#mh)"/><path d="M10 16h17l-4.2-4.2M30 23H13l4.2 4.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="7" r="5" fill="#f6b400" stroke="#fff" stroke-width="1.8"/></svg>`;
+/* ---------- assets: drop generated images into ./assets and they replace the built-in 3D art ---------- */
+const SLUG=['programming','design','languages','music','business','cooking','fitness','photography'];
+const COVER=s=>`covers/${s.name.en.toLowerCase().replace(/ /g,'-')}.png`;
+const ASSETS=['logo-mark.png','logo-wordmark.png','hero-3d.png','coin-3d.png','logo-3d.png','cta-teach.png','step-1.png','step-2.png','step-3.png','empty-state.png',...SLUG.map(s=>`cat-${s}.png`),...Array.from({length:14},(_,i)=>`avatars/${i}.png`),...[...Array(26).keys()].map(i=>`covers/${['react','python','sql-and-databases','machine-learning','ui-design','figma','logo-design','motion-graphics','arabic','english-conversation','spanish','german','guitar','piano','oud','music-production','public-speaking','marketing','excel-and-finance','startup-pitching','baking','middle-eastern-cuisine','yoga','strength-training','portrait-photography','lightroom-editing'][i]}.png`)];
+const HAS=new Set();let artT;
+ASSETS.forEach(n=>{const im=new Image();im.onload=()=>{HAS.add(n);clearTimeout(artT);artT=setTimeout(()=>window.render&&render(),60)};im.src='assets/'+n});
+const img=(n,cls='')=>`<img class="${cls}" src="assets/${n}" alt="" draggable="false">`;
+let gid=0;
+const coin3d=(s=64)=>{if(HAS.has('coin-3d.png'))return `<img class="coin3d" src="assets/coin-3d.png" alt="" style="width:${s}px;height:${s}px;object-fit:contain">`;const k=++gid;
+ return `<svg class="coin3d" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ca${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".45" stop-color="#f6b400"/><stop offset="1" stop-color="#c47a00"/></linearGradient><linearGradient id="cb${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d48a00"/><stop offset="1" stop-color="#8f5400"/></linearGradient></defs>
+ <ellipse cx="32" cy="39" rx="27" ry="19" fill="url(#cb${k})"/><ellipse cx="32" cy="32" rx="27" ry="19" fill="url(#ca${k})"/><ellipse cx="32" cy="32" rx="19" ry="13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+ <path d="M24 29.5h13l-3-3M40 34.5H27l3 3" fill="none" stroke="#8f5400" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="22" cy="24" rx="8" ry="3" fill="#fff" opacity=".5"/></svg>`};
+const orb=(a,b,s)=>{const k=++gid;return `<svg class="orb" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ob${k}" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".22" stop-color="${a}"/><stop offset=".85" stop-color="${b}"/><stop offset="1" stop-color="${b}"/></radialGradient><radialGradient id="os${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="96" rx="34" ry="4" fill="url(#os${k})"/><circle cx="50" cy="48" r="44" fill="url(#ob${k})"/><ellipse cx="36" cy="28" rx="13" ry="7" fill="#fff" opacity=".35" transform="rotate(-30 36 28)"/></svg>`};
+const cube=(h,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 90 30 50 52 10 30z" fill="hsl(${h} 95% 80%)"/><path d="M10 30 50 52v40L10 70z" fill="hsl(${h} 72% 58%)"/><path d="M90 30 50 52v40l40-22z" fill="hsl(${h} 75% 44%)"/><path d="M50 8 90 30" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/></svg>`;
+const cat3d=(c,cls='')=>{const n=`cat-${SLUG[CATS.indexOf(c)]}.png`;return HAS.has(n)?`<span class="ic3 img ${cls}" style="--h:${c.h}">${img(n)}</span>`:`<span class="ic3 ${cls}" style="--h:${c.h}">${ic(c.icon)}</span>`};
+const coverArt=c=>{const n=`cat-${SLUG[CATS.indexOf(c)]}.png`;return HAS.has(n)?img(n,'big-img'):`${ic(c.icon,'big')}${cat3d(c,'lg')}`};
+const brandLock=()=>HAS.has('logo-wordmark.png')?`<img class="wordmark" src="assets/logo-wordmark.png" alt="SkillSwap">`:`${MARK}<span>SkillSwap</span>`;
+const skCover=(o,cls='')=>{const n=COVER(SK[o.skill]);return HAS.has(n)?`<img class="photo ${cls}" src="assets/${n}" alt="">`:''};
+setTimeout(()=>{if(HAS.has('logo-3d.png'))document.querySelector('link[rel=icon]').href='assets/logo-3d.png'},800);
+document.head.insertAdjacentHTML('beforeend',`<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(MARK.replace('class="mark" ','xmlns="http://www.w3.org/2000/svg" '))}">`);
+/* ---------- translations: [english, arabic] ---------- */
+const TR={
+nav_explore:['Explore','استكشف'],nav_learning:['My learning','تعلّمي'],nav_teaching:['Teaching','التدريس'],nav_wallet:['Wallet','المحفظة'],nav_home:['Home','الرئيسية'],
+search_ph:['What do you want to learn?','ماذا تريد أن تتعلّم؟'],search_btn:['Search','بحث'],greet:['Welcome back, {name}','أهلاً بعودتك يا {name}'],
+hero_t1:['Learn anything from people','تعلّم أي مهارة من أشخاص'],hero_t2:['who love teaching it.','يحبّون تعليمها.'],
+hero_sub:['Join {n} members who swap skills every week. Teach what you know to earn credits, then spend them learning something new.','انضم إلى {n} عضو يتبادلون المهارات كل أسبوع. علّم ما تتقنه لتكسب النقاط، ثم استخدمها لتتعلّم شيئاً جديداً.'],
+popular:['Popular:','الأكثر بحثاً:'],art_confirmed:['Session confirmed','تم تأكيد الجلسة'],art_earned:['credits earned','نقاط مكتسبة'],
+next_session:['Your next session','جلستك القادمة'],join:['Join','انضمام'],with:['with','مع'],browse_cat:['Browse by category','تصفّح حسب الفئة'],
+top_teachers:['Top-rated teachers','المعلمون الأعلى تقييماً'],see_all:['See all','عرض الكل'],rec:['Recommended for you','مقترح لك'],
+rec_sub:['Teachers for the skills on your wishlist','معلمون للمهارات الموجودة في قائمة رغباتك'],how:['How SkillSwap works','كيف تعمل SkillSwap'],
+how_sub:['A fair exchange: teaching earns you the credits to keep learning.','تبادل عادل: التدريس يمنحك النقاط لتواصل التعلّم.'],
+how1t:['Teach what you know','علّم ما تتقنه'],how1d:['List a skill, set your price in credits and publish the hours you are free each week.','أضف مهارة، وحدّد سعرها بالنقاط، وانشر أوقاتك المتاحة كل أسبوع.'],
+how2t:['Earn and spend credits','اكسب النقاط واستخدمها'],how2d:['Every completed session moves credits from the learner to the teacher. No money changes hands.','كل جلسة مكتملة تنقل النقاط من المتعلم إلى المعلم، دون أي أموال.'],
+how3t:['Build your reputation','ابنِ سمعتك'],how3d:['Learners and teachers review each other after every session, so you always know who you are booking.','يقيّم المتعلمون والمعلمون بعضهم بعد كل جلسة، لتعرف دائماً مع من تحجز.'],
+stat_members:['Members','عضو مسجّل'],stat_skills:['Skills to learn','مهارة متاحة'],stat_sessions:['Sessions completed','جلسة مكتملة'],stat_rating:['Average session rating','متوسط تقييم الجلسات'],
+cta_t:['Share what you know','شارك ما تعرفه'],cta_d:['Teaching one hour a week is enough to keep learning for free.','ساعة تدريس واحدة أسبوعياً تكفي لتواصل التعلّم مجاناً.'],cta_b:['Start teaching','ابدأ التدريس'],
+from:['From','يبدأ من'],per_session:['/ session','/ للجلسة'],explore_all:['All teachers','جميع المعلمين'],results_for:['Results for','نتائج البحث عن'],all:['All','الكل'],
+any_price:['Any price','أي سعر'],up_to:['Up to {n}','حتى {n}'],any_rating:['Any rating','أي تقييم'],rating_up:['{n}+ stars','{n} نجوم فأكثر'],any_level:['Any level','أي مستوى'],
+avail_week:['Available this week','متاح هذا الأسبوع'],sort_by:['Sort by','ترتيب حسب'],sort_rec:['Recommended','الأنسب'],sort_rating:['Highest rated','الأعلى تقييماً'],sort_price:['Lowest price','الأقل سعراً'],
+no_results:['No teachers match these filters','لا يوجد معلمون يطابقون هذه الفلاتر'],no_results_d:['Try removing a filter or searching for another skill.','جرّب إزالة أحد الفلاتر أو البحث عن مهارة أخرى.'],clear_filters:['Clear filters','مسح الفلاتر'],
+verified:['Verified teacher','معلم موثّق'],verified_d:['Identity and skills reviewed','تم التحقق من الهوية والمهارات'],responds:['Fast responder','سريع الاستجابة'],
+responds_d:['Usually replies within 2 hours','يردّ عادةً خلال ساعتين'],member_since:['Member since {y}','عضو منذ {y}'],member_since_d:['Part of the SkillSwap community','جزء من مجتمع SkillSwap'],
+speaks:['Speaks','يتحدث'],about:['About','نبذة'],skills_offered:['Skills offered','المهارات المقدَّمة'],reviews:['Reviews','التقييمات'],show_all_reviews:['Show all {n} reviews','عرض جميع التقييمات ({n})'],
+about_tpl:['{head}. I teach {skills}, and I love helping people go from their first lesson to real confidence. My sessions are practical, friendly and shaped around your goals.','{head}. أدرّس {skills}، وأحب مساعدة المتعلمين على الانتقال من الدرس الأول إلى الثقة الحقيقية. جلساتي عملية وودّية ومصمّمة حول أهدافك.'],
+and:[' and ',' و'],save_teacher:['Save','حفظ'],saved_teacher:['Saved','محفوظ'],saved_snack:['Teacher saved','تم حفظ المعلم'],unsaved_snack:['Removed from saved','تمت الإزالة من المحفوظات'],
+choose_date:['Choose a date','اختر التاريخ'],choose_time:['Choose a time','اختر الوقت'],no_slots:['No open times on this day','لا توجد أوقات متاحة في هذا اليوم'],
+booked:['Booked','محجوز'],requested:['Requested','مطلوب'],duration:['Duration','المدة'],price:['Price','السعر'],balance_after:['Balance after session','الرصيد بعد الجلسة'],
+request_btn:['Request session','اطلب الجلسة'],pick_time_first:['Choose a time to continue','اختر وقتاً للمتابعة'],
+not_charged:['Credits are only transferred after the session is completed.','لا تُحوَّل النقاط إلا بعد اكتمال الجلسة.'],not_enough:['You need {n} more to book this session.','تحتاج إلى {n} إضافية لحجز هذه الجلسة.'],
+own_profile:['This is how learners see your profile.','هكذا يرى المتعلمون ملفك الشخصي.'],manage_skills:['Manage your skills','إدارة مهاراتك'],
+sent_t:['Request sent','تم إرسال الطلب'],sent_d:['{name} usually replies within 2 hours. We will notify you as soon as they respond.','يردّ {name} عادةً خلال ساعتين، وسنُعلمك فور الرد.'],
+go_learning:['View in My learning','عرض في تعلّمي'],done:['Done','تم'],learning_sub:['Sessions you are taking and requests you have sent','الجلسات التي تحضرها والطلبات التي أرسلتها'],
+upcoming:['Upcoming','القادمة'],requests:['Requests','الطلبات'],past:['Past','السابقة'],copy_link:['Copy link','نسخ الرابط'],link_copied:['Meeting link copied','تم نسخ رابط الاجتماع'],
+mark_complete:['Mark complete','تأكيد الاكتمال'],completed_snack:['Session completed. {n} transferred.','اكتملت الجلسة وتم تحويل {n}.'],rate:['Rate session','قيّم الجلسة'],
+you_rated:['You rated it','تقييمك'],book_again:['Book again','احجز مجدداً'],cancel:['Cancel','إلغاء'],cancel_req:['Cancel request','إلغاء الطلب'],req_cancelled:['Request cancelled','تم إلغاء الطلب'],undo:['Undo','تراجع'],
+st_Pending:['Waiting for reply','بانتظار الرد'],st_Accepted:['Confirmed','مؤكدة'],st_Completed:['Completed','مكتملة'],st_Declined:['Declined','مرفوض'],st_Cancelled:['Cancelled','ملغى'],
+empty_up:['No upcoming sessions','لا توجد جلسات قادمة'],empty_up_d:['Find a teacher and book your first session.','ابحث عن معلم واحجز جلستك الأولى.'],
+empty_req:['No requests','لا توجد طلبات'],empty_req_d:['Requests you send will appear here.','ستظهر هنا الطلبات التي ترسلها.'],empty_past:['No past sessions yet','لا توجد جلسات سابقة بعد'],
+find_teacher:['Find a teacher','ابحث عن معلم'],teaching_sub:['Respond to learners and manage the skills you offer','تواصل مع المتعلمين وأدِر المهارات التي تقدّمها'],
+kpi_earned:['Earned in the last 30 days','المكتسب خلال آخر 30 يوماً'],kpi_learners:['Learners taught','متعلمون درّبتهم'],kpi_rating:['Your rating','تقييمك'],
+incoming:['Incoming requests','الطلبات الواردة'],accept:['Accept','قبول'],decline:['Decline','رفض'],accepted_snack:['Request accepted. Session scheduled.','تم قبول الطلب وجدولة الجلسة.'],
+declined_snack:['Request declined','تم رفض الطلب'],conflict:['You already have a session at that time','لديك جلسة أخرى في هذا الوقت'],
+no_incoming:['No requests waiting','لا توجد طلبات بانتظارك'],no_incoming_d:['New requests from learners will appear here.','ستظهر هنا الطلبات الجديدة من المتعلمين.'],
+teach_upcoming:['Upcoming teaching sessions','جلسات التدريس القادمة'],none_sched:['Nothing scheduled','لا يوجد شيء مجدول'],your_skills:['Your skills','مهاراتك'],
+add_skill:['Add a skill','أضف مهارة'],edit_skill:['Edit skill','تعديل المهارة'],edit:['Edit','تعديل'],remove:['Remove','إزالة'],removed:['{s} removed','تمت إزالة {s}'],
+in_use:['This skill has open requests and cannot be removed','لهذه المهارة طلبات مفتوحة ولا يمكن إزالتها'],view_profile:['View public profile','عرض الملف العام'],
+wallet_sub:['Credits you have earned and spent','النقاط التي كسبتها وأنفقتها'],balance:['Balance','الرصيد'],avail_credits:['available to spend','متاحة للاستخدام'],
+earned:['Total earned','إجمالي المكتسب'],spent:['Total spent','إجمالي المُنفق'],how_credits:['How credits work','كيف تعمل النقاط'],
+hc1:['You get 30 credits when you join.','تحصل على 30 نقطة عند التسجيل.'],hc2:['Each teacher sets their own price per session.','يحدّد كل معلم سعر جلسته.'],hc3:['Credits move only when a session is completed.','تنتقل النقاط فقط عند اكتمال الجلسة.'],
+history:['History','السجل'],date:['Date','التاريخ'],type:['Type','النوع'],details:['Details','التفاصيل'],amount:['Amount','المبلغ'],
+tx_Bonus:['Bonus','مكافأة'],tx_Credit:['Earned','مكتسب'],tx_Debit:['Spent','مُنفق'],welcome_bonus:['Welcome bonus','مكافأة الترحيب'],
+taught_x:['Taught {skill} to {name}','درّست {skill} لـ{name}'],learned_x:['Learned {skill} from {name}','تعلّمت {skill} من {name}'],
+skill:['Skill','المهارة'],select_skill:['Select a skill','اختر مهارة'],level:['Level','المستوى'],lv_Beginner:['Beginner','مبتدئ'],lv_Intermediate:['Intermediate','متوسط'],lv_Advanced:['Advanced','متقدم'],lv_Expert:['Expert','خبير'],
+price_field:['Price per session (credits)','سعر الجلسة (بالنقاط)'],years:['Years of experience','سنوات الخبرة'],save:['Save','حفظ'],skill_saved:['Skill saved','تم حفظ المهارة'],
+err_skill:['Choose a skill','اختر مهارة'],err_price:['Enter a whole number from 1 to 20','أدخل رقماً صحيحاً من 1 إلى 20'],err_years:['Enter a number from 0 to 60','أدخل رقماً من 0 إلى 60'],
+review_t:['How was your session with {name}?','كيف كانت جلستك مع {name}؟'],review_ph:['What went well? What could be better?','ما الذي أعجبك؟ وما الذي يمكن تحسينه؟'],publish:['Publish review','نشر التقييم'],
+published:['Thanks! Your review was published.','شكراً! تم نشر تقييمك.'],notifications:['Notifications','الإشعارات'],no_notif:['You are all caught up','لا توجد إشعارات جديدة'],
+n_req:['{name} requested a {skill} session','طلب {name} جلسة {skill}'],n_acc:['{name} confirmed your {skill} session','أكّد {name} جلسة {skill}'],n_dec:['{name} declined your {skill} request','اعتذر {name} عن طلب {skill}'],
+theme_dark:['Dark theme','الوضع الداكن'],theme_light:['Light theme','الوضع الفاتح'],signout:['Sign out','تسجيل الخروج'],demo_only:['This is a design preview','هذه معاينة للتصميم'],
+footer_tag:['A credit-based skill-sharing platform. Teach, learn and grow together.','منصة لتبادل المهارات قائمة على النقاط. علّم وتعلّم وتطوّر مع الآخرين.'],
+f_platform:['Platform','المنصة'],f_project:['Project','المشروع'],f_support:['Support','الدعم'],team:['Team','الفريق'],report:['Project report','تقرير المشروع'],database:['Database design','تصميم قاعدة البيانات'],
+help:['Help centre','مركز المساعدة'],privacy:['Privacy','الخصوصية'],terms:['Terms','الشروط'],rights:['© 2026 SkillSwap · Database Design Project','© 2026 SkillSwap · مشروع تصميم قواعد البيانات'],
+tz:['Amman time (GMT+3)','بتوقيت عمّان (GMT+3)'],learning_l:['Learning','تعلّم'],teaching_l:['Teaching','تدريس']};
+const PL={credits:[['credit','credits'],['نقطة واحدة','نقطتان','نقاط','نقطة']],teachers:[['teacher','teachers'],['معلم واحد','معلمان','معلمين','معلماً']],
+reviews:[['review','reviews'],['تقييم واحد','تقييمان','تقييمات','تقييماً']],sessions:[['session','sessions'],['جلسة واحدة','جلستان','جلسات','جلسة']],
+hours:[['hour','hours'],['ساعة واحدة','ساعتان','ساعات','ساعة']],years:[['year','years'],['سنة واحدة','سنتان','سنوات','سنة']]};
+/* ---------- data ---------- */
+const CATS=[['Programming','البرمجة','code',220],['Design','التصميم','palette',330],['Languages','اللغات','translate',150],['Music','الموسيقى','music',265],
+ ['Business','الأعمال','business',195],['Cooking','الطبخ','food',25],['Fitness','اللياقة','fitness',5],['Photography','التصوير','camera',45]].map(c=>({en:c[0],ar:c[1],icon:c[2],h:c[3]}));
+const SK=[['React','تطوير الواجهات بـ React',0,'Build modern web interfaces with components and hooks.','ابنِ واجهات ويب حديثة باستخدام المكوّنات والخطافات.'],
+['Python','بايثون',0,'Automation, scripting and data analysis from scratch.','الأتمتة وكتابة السكربتات وتحليل البيانات من الصفر.'],
+['SQL and databases','قواعد البيانات وSQL',0,'Schema design, joins and query optimisation.','تصميم الجداول والربط وتحسين الاستعلامات.'],
+['Machine learning','تعلّم الآلة',0,'Train, evaluate and ship your first models.','درّب نماذجك الأولى وقيّمها وانشرها.'],
+['UI design','تصميم واجهات المستخدم',1,'Layout, hierarchy and interface patterns that work.','التخطيط والتسلسل البصري وأنماط الواجهات الفعّالة.'],
+['Figma','فيغما',1,'Prototyping, auto layout and shared libraries.','النماذج الأولية والتخطيط التلقائي والمكتبات المشتركة.'],
+['Logo design','تصميم الشعارات',1,'Brand marks, type pairing and identity basics.','الشعارات واختيار الخطوط وأساسيات الهوية.'],
+['Motion graphics','الموشن جرافيك',1,'Animate product interfaces and social content.','حرّك واجهات المنتجات ومحتوى التواصل الاجتماعي.'],
+['Arabic','اللغة العربية',2,'Modern Standard Arabic and Levantine dialect.','العربية الفصحى واللهجة الشامية.'],
+['English conversation','المحادثة بالإنجليزية',2,'Fluency, pronunciation and confidence.','الطلاقة والنطق والثقة بالنفس.'],
+['Spanish','الإسبانية',2,'Beginner to intermediate, with real conversations.','من المبتدئ إلى المتوسط بمحادثات حقيقية.'],
+['German','الألمانية',2,'A1 to B2 grammar and speaking practice.','القواعد والمحادثة من A1 إلى B2.'],
+['Guitar','الغيتار',3,'Chords, rhythm and your first songs.','الأوتار والإيقاع وأغانيك الأولى.'],
+['Piano','البيانو',3,'Technique, theory and sight reading.','التقنية والنظرية والقراءة الفورية.'],
+['Oud','العود',3,'Maqamat and the traditional Arabic repertoire.','المقامات والمقطوعات العربية التقليدية.'],
+['Music production','الإنتاج الموسيقي',3,'Arranging, mixing and mastering in a DAW.','التوزيع والمكساج والماسترينغ في برامج الإنتاج.'],
+['Public speaking','الخطابة والإلقاء',4,'Structure, delivery and stage presence.','بناء الخطاب والإلقاء والحضور على المسرح.'],
+['Marketing','التسويق',4,'Positioning, content and growth campaigns.','التموضع والمحتوى وحملات النمو.'],
+['Excel and finance','إكسل والتحليل المالي',4,'Financial models, dashboards and budgeting.','النماذج المالية ولوحات المعلومات والميزانيات.'],
+['Startup pitching','عرض المشاريع الناشئة',4,'Decks and storytelling that win investors.','عروض تقديمية وقصص تقنع المستثمرين.'],
+['Baking','المخبوزات',5,'Breads, pastries and classic desserts.','الخبز والمعجنات والحلويات الكلاسيكية.'],
+['Middle Eastern cuisine','المطبخ الشرقي',5,'Home-style classics from scratch.','أطباق البيت الكلاسيكية من الصفر.'],
+['Yoga','اليوغا',6,'Mobility, breathing and a daily flow.','المرونة والتنفس والتمارين اليومية.'],
+['Strength training','تمارين القوة',6,'Programming, form and progressive overload.','تصميم البرامج والأداء الصحيح والتدرّج في الأحمال.'],
+['Portrait photography','تصوير البورتريه',7,'Light, posing and directing people.','الإضاءة ووضعيات التصوير وتوجيه الأشخاص.'],
+['Lightroom editing','التعديل بـ Lightroom',7,'Colour grading and a fast editing workflow.','تدرّج الألوان وسير عمل سريع للتعديل.']]
+.map((s,id)=>({id,name:{en:s[0],ar:s[1]},cat:s[2],desc:{en:s[3],ar:s[4]}}));
+const COUNTRIES=[['Jordan','الأردن'],['Egypt','مصر'],['Saudi Arabia','السعودية'],['UAE','الإمارات'],['Lebanon','لبنان'],['Spain','إسبانيا'],['Germany','ألمانيا'],['Canada','كندا'],['UK','المملكة المتحدة'],['Morocco','المغرب']].map(c=>({en:c[0],ar:c[1]}));
+const LANGS=[['Arabic','العربية'],['English','الإنجليزية'],['French','الفرنسية'],['Spanish','الإسبانية'],['German','الألمانية']].map(c=>({en:c[0],ar:c[1]}));
+const U=[['Omar Aloush','عمر علوش',0,[0,1],'Software engineering student and React developer','طالب هندسة برمجيات ومطوّر React',2025],
+['Layla Haddad','ليلى حداد',7,[0,1,2],'Machine learning engineer at a health-tech company','مهندسة تعلّم آلي في شركة تقنيات صحية',2023],
+['Yusuf Mansour','يوسف منصور',5,[0,1,3],'Language teacher who lived six years in Madrid','مدرّس لغات عاش ست سنوات في مدريد',2024],
+['Noor Saleh','نور صالح',3,[0,1],'Product designer and design-systems enthusiast','مصممة منتجات وشغوفة بأنظمة التصميم',2023],
+['Hassan Khoury','حسن خوري',4,[0,1,2],'Session guitarist and home-studio producer','عازف غيتار ومنتج موسيقي في استوديو منزلي',2022],
+['Mariam Nasser','مريم ناصر',0,[0,1],'Arabic linguist and TEDx speaker coach','لغوية عربية ومدرّبة متحدثين في TEDx',2022],
+['Khalid Farouk','خالد فاروق',2,[0,1],'Finance lead who has pitched to 40+ investors','مسؤول مالي قدّم عروضه لأكثر من 40 مستثمراً',2024],
+['Sara Darwish','سارة درويش',1,[0,1],'Home chef sharing her grandmother\'s recipes','طاهية منزلية تشارك وصفات جدّتها',2023],
+['Ahmed Hamdan','أحمد حمدان',1,[0,1],'Full-stack developer, eight years with React','مطوّر برمجيات متكامل، ثماني سنوات مع React',2022],
+['Dana Qasem','دانة قاسم',9,[0,2,1],'Portrait photographer and Lightroom instructor','مصوّرة بورتريه ومدرّبة Lightroom',2024],
+['Tariq Zahran','طارق زهران',3,[0,1],'Certified yoga and strength coach','مدرّب يوغا وقوة معتمد',2023],
+['Lina Suleiman','لينا سليمان',8,[1,0],'Brand designer and motion artist','مصممة هويات بصرية وفنانة موشن',2024],
+['Zaid Barakat','زيد بركات',0,[0,1],'Conservatory-trained oud and piano player','عازف عود وبيانو متخرج من المعهد الموسيقي',2022],
+['Huda Jaber','هدى جابر',6,[0,1,4],'Growth marketer, fluent in German','مسوّقة نمو تتقن الألمانية',2023]]
+.map((a,id)=>({id,name:{en:a[0],ar:a[1]},c:a[2],langs:a[3],head:{en:a[4],ar:a[5]},since:a[6]}));
+const LV=['Beginner','Intermediate','Advanced','Expert'];
+const OFF=[[0,0,3,2,3],[0,8,2,3,10],[1,3,5,3,6],[1,1,3,2,6],[2,10,2,3,6],[2,9,2,2,5],[3,4,4,3,7],[3,5,3,2,5],[4,12,2,2,9],[4,15,4,3,9],[5,8,2,3,12],[5,16,3,3,8],
+[6,18,3,2,10],[6,19,4,3,7],[7,21,2,2,15],[7,20,2,1,8],[8,0,4,3,8],[8,2,3,2,6],[9,24,3,3,7],[9,25,2,2,5],[10,22,1,2,6],[10,23,2,2,6],[11,6,3,2,6],[11,7,3,1,4],
+[12,14,3,3,14],[12,13,2,2,11],[13,17,3,2,7],[13,11,2,1,4]].map((a,id)=>({id,user:a[0],skill:a[1],price:a[2],level:LV[a[3]],years:a[4]}));
+const AV=[];U.forEach(u=>{const days=[[0,2,4],[1,3,6],[2,4,6],[0,3,5],[1,4,6]][u.id%5],hrs=[[17,19],[10,16],[18,20],[9,14],[16,19]][u.id%5];
+ days.forEach((d,k)=>AV.push({id:AV.length,user:u.id,day:d,start:hrs[k%2],len:2}))});
+const RT=[['Patient, clear and well prepared. I learned more in one session than in a month of videos.','صبور وواضح ومحضّر جيداً. تعلّمت في جلسة واحدة أكثر مما تعلّمته في شهر من الفيديوهات.'],
+['Great practical examples and a very friendly atmosphere. Booking again next week.','أمثلة عملية رائعة وأجواء ودودة جداً. سأحجز مجدداً الأسبوع القادم.'],
+['Explained difficult ideas simply and gave me a clear plan to practise.','شرح الأفكار الصعبة ببساطة وأعطاني خطة واضحة للتدريب.'],
+['Very knowledgeable and always on time. Highly recommended.','متمكّن جداً وملتزم بالوقت دائماً. أنصح به بشدة.'],
+['Good session, a little rushed at the end but very helpful overall.','جلسة جيدة، كانت سريعة قليلاً في النهاية لكنها مفيدة جداً.'],
+['Exactly what I needed. Came with exercises tailored to my level.','تماماً ما كنت أحتاجه. جاء بتمارين تناسب مستواي.']].map(r=>({en:r[0],ar:r[1]}));
+const REV=[];U.forEach(u=>{const n=u.id?5+(u.id*7)%8:6;for(let k=0;k<n;k++){let fr=((u.id+k*5)%13)+1;if(fr===u.id)fr=(fr%13)+1;
+ REV.push({to:u.id,from:fr,stars:[5,5,4,5,5,4,5,3][(u.id+k)%8],txt:RT[(u.id*3+k)%RT.length],d:new Date(Date.now()-864e5*(6+k*11+u.id))})}});
+const WISH=[12,3,10,24],MEMBERS=1240;
+/* ---------- helpers ---------- */
+const LS=localStorage;
+const S={lang:LS.ss_lang||'en',theme:LS.ss_theme||'light',route:{name:'home'},f:{q:'',cat:null,price:0,rating:0,level:'',week:false,sort:'rec'},
+ bal:0,reqs:[],sessions:[],ledger:[],saved:new Set([4,9]),rated:{},menu:null,dialog:null,snack:null,book:{},tab:'upcoming',allRev:false};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=()=>S.lang==='ar',loc=()=>ar()?'ar-u-nu-latn':'en';
+const L=o=>o[S.lang]??o.en;
+const t=(k,v={})=>{let s=(TR[k]||[k,k])[ar()?1:0];for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const nf=n=>new Intl.NumberFormat(loc()).format(n);
+const fD=(d,o)=>new Intl.DateTimeFormat(loc(),o).format(d);
+const tm=d=>fD(d,{hour:'numeric',minute:'2-digit'});
+const dLong=d=>fD(d,{weekday:'long',month:'long',day:'numeric'});
+function pl(n,k){const [e,a]=PL[k];if(!ar())return `${nf(n)} ${n===1?e[0]:e[1]}`;if(n===1)return a[0];if(n===2)return a[1];const m=n%100;return `${nf(n)} ${m>=3&&m<=10?a[2]:a[3]}`}
+const uname=u=>L(u.name),first=u=>uname(u).split(' ')[0];
+const COLORS=['#1a73e8','#188038','#e37400','#a142f4','#d93025','#12a4af','#c5221f','#0b8043','#9334e6','#e8710a','#1967d2','#b31412','#137333','#a50e0e'];
+const av=(u,s=32)=>`<span class="avatar" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:${COLORS[u.id%COLORS.length]}">${HAS.has(`avatars/${u.id}.png`)?img(`avatars/${u.id}.png`):u.name.en.split(' ').map(x=>x[0]).join('')}</span>`;
+const credit=n=>`<span class="cr">${COIN}${nf(n)}</span>`;
+const rating=id=>{const r=REV.filter(v=>v.to===id);return{avg:r.length?r.reduce((a,b)=>a+b.stars,0)/r.length:0,n:r.length}};
+const stars=(avg,n)=>`<span class="rt">${ic('star')}<b>${avg.toFixed(1)}</b>${n!=null?`<span>(${nf(n)})</span>`:''}</span>`;
+const taught=id=>rating(id).n*4+7;
+const exp=y=>ar()?`خبرة ${pl(y,'years')}`:`${pl(y,'years')} of experience`;
+const skn=o=>L(SK[o.skill].name),catOf=o=>CATS[SK[o.skill].cat];
+const overlap=(a,b,c,d)=>a<d&&b>c;
+function occ(slot,w){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+((slot.day-d.getDay()+7)%7)+7*w);const s=new Date(d);s.setHours(slot.start,0,0,0);
+ if(w>=0&&s<=new Date())s.setDate(s.getDate()+7);const e=new Date(s);e.setHours(s.getHours()+slot.len);return{s,e}}
+const busyAt=(tid,s,e,ignore)=>S.reqs.some(r=>r.to===tid&&r.id!==ignore&&['Accepted','Completed'].includes(r.status)&&overlap(r.start,r.end,s,e));
+const mineAt=(tid,s)=>S.reqs.some(r=>r.from===0&&r.to===tid&&r.status==='Pending'&&+r.start===+s);
+function freeSlots(tid,day){const now=new Date();return AV.filter(a=>a.user===tid&&a.day===day.getDay()).map(a=>{const s=new Date(day);s.setHours(a.start,0,0,0);const e=new Date(s);e.setHours(s.getHours()+a.len);
+ if(s<=now)return null;const mine=mineAt(tid,s);return{key:a.id+'|'+(+s),slot:a.id,s,e,busy:mine||busyAt(tid,s,e),mine}}).filter(Boolean)}
+const meetLink=()=>'meet.skillswap.app/'+Math.random().toString(36).slice(2,5)+'-'+Math.random().toString(36).slice(2,6);
+let RID=1;
+function mk(from,oid,status,w,si){const o=OFF[oid],sl=AV.filter(a=>a.user===o.user)[si%3],{s,e}=occ(sl,w);
+ const r={id:RID++,from,to:o.user,offer:oid,slot:sl.id,credits:o.price,status,created:new Date(Math.min(Date.now(),+s)-864e5*(2+si)),start:s,end:e};S.reqs.push(r);
+ if(status==='Accepted'||status==='Completed')S.sessions.push({id:r.id,req:r.id,status:status==='Completed'?'Completed':'Scheduled',link:meetLink()});return r}
+function seed(){
+ mk(3,0,'Pending',1,0);mk(7,1,'Pending',1,1);mk(12,0,'Pending',2,2);mk(9,0,'Accepted',0,1);
+ mk(0,8,'Accepted',0,0);mk(0,2,'Accepted',1,1);mk(0,4,'Pending',1,0);mk(0,18,'Declined',1,2);
+ const p=[mk(0,25,'Completed',-2,0),mk(0,12,'Completed',-4,1),mk(0,15,'Completed',-6,2),mk(13,0,'Completed',-3,0),mk(2,1,'Completed',-5,1)];
+ U.forEach(u=>{if(u.id)mk(((u.id+3)%13)+1===u.id?1:((u.id+3)%13)+1,OFF.find(o=>o.user===u.id).id,'Accepted',0,2)});
+ S.ledger.push({d:new Date(Date.now()-864e5*200),type:'Bonus',amt:30,txt:{en:t('welcome_bonus'),ar:TR.welcome_bonus[1]}});
+ p.forEach(r=>{const lrn=r.from===0;S.ledger.push({d:r.end,type:lrn?'Debit':'Credit',amt:r.credits,req:r.id})});
+ S.rated[p[2].id]=5;S.bal=S.ledger.reduce((a,x)=>a+(x.type==='Debit'?-x.amt:x.amt),0);
+}
+/* ---------- shared pieces ---------- */
+const incoming=()=>S.reqs.filter(r=>r.to===0&&r.status==='Pending');
+const mySessions=role=>S.sessions.map(s=>({s,r:S.reqs.find(r=>r.id===s.req)})).filter(x=>role==='learn'?x.r.from===0:x.r.to===0);
+function notifs(){const a=[];
+ S.reqs.forEach(r=>{const sk=skn(OFF[r.offer]);
+  if(r.to===0&&r.status==='Pending')a.push({i:'swap',txt:t('n_req',{name:first(U[r.from]),skill:sk}),d:r.created,go:'teaching',un:1});
+  if(r.from===0&&r.status==='Accepted')a.push({i:'check',txt:t('n_acc',{name:first(U[r.to]),skill:sk}),d:r.created,go:'learning'});
+  if(r.from===0&&r.status==='Declined')a.push({i:'event',txt:t('n_dec',{name:first(U[r.to]),skill:sk}),d:r.created,go:'learning'})});
+ return a.sort((x,y)=>y.d-x.d).slice(0,6)}
+const ago=d=>{const days=Math.round((d-Date.now())/864e5);return new Intl.RelativeTimeFormat(loc(),{numeric:'auto'}).format(days,'day')};
+function header(){const pend=incoming().length,r=S.route.name;
+ return `<header class="top"><div class="wrap top-in">
+ <a class="brand" data-go="" aria-label="SkillSwap">${brandLock()}</a>
+ <nav class="links">${[['explore','nav_explore'],['learning','nav_learning'],['teaching','nav_teaching']].map(([k,l])=>`<a class="${r===k?'on':''}" data-go="${k}">${t(l)}${k==='teaching'&&pend?`<span class="cnt">${nf(pend)}</span>`:''}</a>`).join('')}</nav>
+ ${r!=='home'?`<form class="msearch" data-search role="search">${ic('search')}<input name="q" value="${esc(S.f.q)}" placeholder="${t('search_ph')}" aria-label="${t('search_ph')}"></form>`:'<span class="spacer"></span>'}
+ <button class="lang" data-lang aria-label="Language">${ic('globe')}<span>${ar()?'English':'العربية'}</span></button>
+ <button class="ibtn" data-menu="notif" aria-label="${t('notifications')}">${ic('bell')}${pend?`<span class="bd">${nf(pend)}</span>`:''}</button>
+ <a class="balpill" data-go="wallet" title="${t('nav_wallet')}">${COIN}${nf(S.bal)}</a>
+ <button class="avbtn" data-menu="acct" aria-label="Account">${av(U[0],34)}</button>
+ ${S.menu==='notif'?`<div class="menu"><div class="mh">${t('notifications')}</div>${notifs().map(n=>`<button class="mi" data-go="${n.go}">${n.un?'<span class="ud"></span>':ic(n.i)}<span class="grow"><span style="display:block">${esc(n.txt)}</span><span class="muted small">${ago(n.d)}</span></span></button>`).join('')||`<div class="mi muted">${t('no_notif')}</div>`}</div>`:''}
+ ${S.menu==='acct'?`<div class="menu" style="width:300px"><div class="mi" style="cursor:default">${av(U[0],40)}<span><b style="display:block">${esc(uname(U[0]))}</b><span class="muted small">omar.aloush1@skillswap.app</span></span></div><div class="msep"></div>
+  <button class="mi" data-go="teacher/0">${ic('person')}${t('view_profile')}</button><button class="mi" data-go="wallet">${ic('wallet')}${t('nav_wallet')}</button>
+  <button class="mi" data-lang>${ic('globe')}${ar()?'English':'العربية'}</button><button class="mi" data-themebtn>${ic('moon')}${S.theme==='dark'?t('theme_light'):t('theme_dark')}</button>
+  <div class="msep"></div><button class="mi" data-signout>${ic('logout')}${t('signout')}</button></div>`:''}
+ </div></header>`}
+function footer(){return `<footer><div class="wrap"><div class="fgrid"><div><a class="brand" data-go="" aria-label="SkillSwap">${brandLock()}</a><p class="muted" style="margin-top:12px;max-width:320px">${t('footer_tag')}</p></div>
+ <div><h4>${t('f_platform')}</h4><a data-go="explore">${t('nav_explore')}</a><a data-go="teaching">${t('nav_teaching')}</a><a data-go="wallet">${t('nav_wallet')}</a></div>
+ <div><h4>${t('f_project')}</h4><a data-go="brand">${t('brand')}</a><a>${t('team')}</a><a>${t('report')}</a><a>${t('database')}</a></div>
+ <div><h4>${t('f_support')}</h4><a>${t('help')}</a><a>${t('privacy')}</a><a>${t('terms')}</a></div></div>
+ <div class="fbot"><span>${t('rights')}</span><button class="lang" data-lang style="height:auto;padding:0">${ic('globe')}<span>${ar()?'English':'العربية'}</span></button></div></div></footer>`}
+const bnav=()=>`<nav class="bnav">${[['','home','nav_home'],['explore','explore','nav_explore'],['learning','event','nav_learning'],['teaching','school','nav_teaching'],['wallet','wallet','nav_wallet']].map(([k,i,l])=>`<a class="${(S.route.name===k||(k===''&&S.route.name==='home'))?'on':''}" data-go="${k}">${ic(i)}${t(l)}</a>`).join('')}</nav>`;
+function ocard(o){const u=U[o.user],c=catOf(o),r=rating(u.id),sv=S.saved.has(u.id);
+ return `<article class="ocard" data-open="${o.id}" tabindex="0" aria-label="${esc(skn(o))}, ${esc(uname(u))}">
+ <div class="cover ${skCover(o)?'has-photo':''}" style="--h:${c.h}">${skCover(o)||coverArt(c)}<span class="lvl">${t('lv_'+o.level)}</span>
+ <button class="fav ${sv?'on':''}" data-fav="${u.id}" aria-label="${t('save_teacher')}" aria-pressed="${sv}">${ic(sv?'fav':'favo')}</button></div>
+ <div class="ob"><div class="who">${av(u,26)}<span>${esc(uname(u))}</span>${ic('verified','vf')}</div><h3>${esc(skn(o))}</h3>
+ <div class="meta">${stars(r.avg,r.n)}<span class="dot"></span><span>${esc(L(COUNTRIES[u.c]))}</span></div>
+ <div class="of"><span class="muted">${t('from')}</span>${credit(o.price)}<span class="muted">${t('per_session')}</span></div></div></article>`}
+const empty=(i,h,p,btn)=>`<div class="empty">${HAS.has('empty-state.png')?`<div class="ei img">${img('empty-state.png')}</div>`:`<div class="ei">${ic(i)}</div>`}<h3>${h}</h3><p>${p}</p>${btn||''}</div>`;
+const crumbs=a=>`<div class="crumbs">${a.map((x,i)=>i<a.length-1?`<a data-go="${x[1]}">${x[0]}</a>${ic('chev','flip')}`:`<span>${x[0]}</span>`).join('')}</div>`;
+/* ---------- home ---------- */
+const uniq=a=>a.filter((o,i)=>a.findIndex(x=>x.user===o.user)===i);
+function vHome(){
+ const next=mySessions('learn').concat(mySessions('teach')).filter(x=>x.s.status==='Scheduled').sort((a,b)=>a.r.start-b.r.start)[0];
+ const top=uniq(OFF.filter(o=>o.user).sort((a,b)=>rating(b.user).avg-rating(a.user).avg)).slice(0,4);
+ const rec=OFF.filter(o=>o.user&&WISH.includes(o.skill));
+ const d2=occ(AV[15],0).s;
+ return `<section class="hero"><div class="wrap hero-in"><div>
+  <div class="eyebrow">${t('greet',{name:esc(first(U[0]))})}</div>
+  <h1>${t('hero_t1')} <span class="hl">${t('hero_t2')}</span></h1><p class="lead">${t('hero_sub',{n:nf(MEMBERS)})}</p>
+  <form class="bigsearch" data-search role="search">${ic('search')}<input name="q" placeholder="${t('search_ph')}" aria-label="${t('search_ph')}"><button class="btn filled lg">${t('search_btn')}</button></form>
+  <div class="popular"><span>${t('popular')}</span>${[0,8,12,24,18].map(i=>`<button class="chip sm" data-q="${esc(L(SK[i].name))}">${esc(L(SK[i].name))}</button>`).join('')}</div></div>
+  <div class="hero-art art3d" aria-hidden="true">
+   <div class="layer l0">${HAS.has('hero-3d.png')?img('hero-3d.png','hero-img'):orb('#c4dbff','#4c8df6',300)}</div>
+   ${HAS.has('hero-3d.png')?'':`<div class="layer l1 cube1">${cube(150,84)}</div><div class="layer l1 cube2">${cube(330,58)}</div>`}
+   ${HAS.has('hero-3d.png')?'':`<div class="layer l2"><div class="art-card"><div class="cover" style="--h:150">${coverArt(CATS[2])}<span class="lvl">${t('lv_Expert')}</span></div>
+    <div class="ob"><div class="who">${av(U[5],24)}<span>${esc(uname(U[5]))}</span>${ic('verified','vf')}</div><h3>${esc(L(SK[8].name))}</h3><div class="meta">${stars(rating(5).avg,rating(5).n)}</div>
+    <div class="of"><span class="muted">${t('from')}</span>${credit(2)}<span class="muted">${t('per_session')}</span></div></div></div></div>
+   <div class="layer l3">${coin3d(78)}${coin3d(60)}${coin3d(46)}</div>`}
+   <div class="art-pill a2"><span class="okd">${ic('check')}</span><span><b style="display:block">${t('art_confirmed')}</b><span class="muted small">${fD(d2,{weekday:'short',day:'numeric',month:'short'})} · ${tm(d2)}</span></span></div>
+   <div class="art-pill a3">${COIN}<span><b>+${nf(3)}</b> <span class="muted">${t('art_earned')}</span></span></div>
+   <div class="art-pill a4"><span class="stack">${[1,3,4,7,9].map(i=>av(U[i],32)).join('')}<span>+${nf(MEMBERS-5)}</span></span></div>
+  </div></div></section>
+ ${next?`<div class="wrap"><div class="nextbar"><div class="dbox"><span>${fD(next.r.start,{month:'short'})}</span><b>${fD(next.r.start,{day:'numeric'})}</b><i>${fD(next.r.start,{weekday:'short'})}</i></div>
+  <div class="grow"><div class="eyebrow">${t('next_session')}</div><b style="font-size:17px">${esc(skn(OFF[next.r.offer]))}</b> <span class="muted">${t('with')} ${esc(uname(U[next.r.from===0?next.r.to:next.r.from]))}</span>
+  <div class="muted small">${dLong(next.r.start)} · ${tm(next.r.start)} – ${tm(next.r.end)}</div></div>
+  <button class="btn filled" data-copy>${ic('video')}${t('join')}</button></div></div>`:''}
+ <section class="wrap sec"><div class="sec-h"><h2>${t('browse_cat')}</h2></div><div class="cgrid">${CATS.map((c,i)=>`<button class="ctile" data-cat="${i}" style="--h:${c.h}">${cat3d(c)}<span><b>${L(c)}</b><small>${pl(OFF.filter(o=>o.user&&SK[o.skill].cat===i).length,'teachers')}</small></span></button>`).join('')}</div></section>
+ <section class="wrap sec"><div class="sec-h"><h2>${t('top_teachers')}</h2><a class="btn text" data-go="explore">${t('see_all')}${ic('chev','flip')}</a></div><div class="ogrid">${top.map(ocard).join('')}</div></section>
+ <section class="wrap sec"><div class="sec-h"><div><h2>${t('rec')}</h2><p class="muted">${t('rec_sub')}</p></div></div><div class="ogrid">${rec.map(ocard).join('')}</div></section>
+ <section class="how"><div class="wrap"><h2>${t('how')}</h2><p class="muted" style="margin-top:4px">${t('how_sub')}</p><div class="steps">${[1,2,3].map(n=>`<div class="step"><div class="num">${nf(n)}</div><div class="step-art" style="--h:${[220,45,150][n-1]}">${HAS.has(`step-${n}.png`)?img(`step-${n}.png`):n===2?`${coin3d(110)}${coin3d(64)}`:`<span class="ic3 xl" style="--h:${[220,45,150][n-1]}">${ic(['school','','star'][n-1]||'star')}</span>`}</div><h3>${t('how'+n+'t')}</h3><p>${t('how'+n+'d')}</p></div>`).join('')}</div></div></section>
+ <section class="wrap sec"><div class="stats">${[[nf(MEMBERS),'stat_members'],[nf(SK.length),'stat_skills'],[nf(3860),'stat_sessions'],[nf(4.8),'stat_rating']].map(([v,k])=>`<div><b>${v}</b><span class="muted">${t(k)}</span></div>`).join('')}</div></section>
+ <section class="wrap sec"><div class="cta"><div class="grow"><h2>${t('cta_t')}</h2><p>${t('cta_d')}</p></div><div class="cta-art" aria-hidden="true">${HAS.has('cta-teach.png')?img('cta-teach.png'):`<span style="position:absolute;inset-inline-start:0;top:6px">${cube(45,70)}</span><span style="position:absolute;inset-inline-start:70px;top:30px">${coin3d(84)}</span><span style="position:absolute;inset-inline-start:140px;top:0">${coin3d(56)}</span>`}</div><button class="btn white lg" data-go="teaching">${t('cta_b')}</button></div></section>`}
+/* ---------- explore ---------- */
+function weekFree(id){for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);if(freeSlots(id,d).some(s=>!s.busy))return true}return false}
+function results(){const f=S.f,q=f.q.trim().toLowerCase();let a=OFF.filter(o=>o.user!==0);
+ if(q)a=a.filter(o=>{const s=SK[o.skill],u=U[o.user],c=CATS[s.cat];return [s.name.en,s.name.ar,u.name.en,u.name.ar,c.en,c.ar,s.desc.en,s.desc.ar].join(' ').toLowerCase().includes(q)});
+ if(f.cat!==null)a=a.filter(o=>SK[o.skill].cat===f.cat);if(f.price)a=a.filter(o=>o.price<=f.price);
+ if(f.rating)a=a.filter(o=>rating(o.user).avg>=f.rating);if(f.level)a=a.filter(o=>o.level===f.level);if(f.week)a=a.filter(o=>weekFree(o.user));
+ const sc=o=>{const r=rating(o.user);return r.avg*10+r.n/4-o.price};
+ return a.sort((x,y)=>f.sort==='rating'?rating(y.user).avg-rating(x.user).avg:f.sort==='price'?x.price-y.price:sc(y)-sc(x))}
+function vExplore(){const f=S.f,list=results(),filtered=f.q||f.cat!==null||f.price||f.rating||f.level||f.week;
+ const title=f.q?`${t('results_for')} “${esc(f.q)}”`:f.cat!==null?L(CATS[f.cat]):t('explore_all');
+ const sel=(k,opts)=>`<select class="fsel ${f[k]&&k!=='sort'?'on':''}" data-f="${k}" aria-label="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(f[k])===String(v)?'selected':''}>${l}</option>`).join('')}</select>`;
+ return `<div class="wrap page">${crumbs([[t('nav_home'),''],[t('nav_explore')]])}<h1 style="font-size:34px">${title}</h1><p class="muted">${pl(list.length,'teachers')}</p>
+ <div class="catbar"><button class="chip ${f.cat===null?'on':''}" data-cat="all">${t('all')}</button>${CATS.map((c,i)=>`<button class="chip ${f.cat===i?'on':''}" data-cat="${i}">${ic(c.icon)}${L(c)}</button>`).join('')}</div>
+ <div class="toolbar">${sel('price',[[0,t('any_price')],...[2,3,4].map(n=>[n,t('up_to',{n:pl(n,'credits')})])])}
+  ${sel('rating',[[0,t('any_rating')],[4.5,t('rating_up',{n:nf(4.5)})],[4.8,t('rating_up',{n:nf(4.8)})]])}
+  ${sel('level',[['',t('any_level')],...LV.map(l=>[l,t('lv_'+l)])])}
+  <button class="chip ${f.week?'on':''}" data-week aria-pressed="${f.week}">${f.week?ic('check'):ic('event')}${t('avail_week')}</button>
+  ${filtered?`<button class="btn text sm" data-clear>${t('clear_filters')}</button>`:''}<span class="spacer"></span>
+  <span class="muted small">${t('sort_by')}</span>${sel('sort',[['rec',t('sort_rec')],['rating',t('sort_rating')],['price',t('sort_price')]])}</div>
+ ${list.length?`<div class="ogrid">${list.map(ocard).join('')}</div>`:empty('search',t('no_results'),t('no_results_d'),`<button class="btn filled" data-clear>${t('clear_filters')}</button>`)}</div>`}
+/* ---------- teacher profile ---------- */
+const rvStars=n=>`<span class="rvs">${[1,2,3,4,5].map(i=>ic('star',i<=n?'':'off')).join('')}</span>`;
+function vTeacher(){const id=S.route.id,u=U[id];if(!u)return vHome();const offs=OFF.filter(o=>o.user===id),r=rating(id);
+ if(S.book.teacher!==id||!offs.some(o=>o.id===S.book.offer))S.book={teacher:id,offer:(offs[0]||{}).id,day:null,key:null};
+ const revs=REV.filter(v=>v.to===id).sort((a,b)=>b.d-a.d),joinL=a=>a.length<2?a.join(''):a.slice(0,-1).join(ar()?'، ':', ')+t('and')+a[a.length-1];
+ const about=t('about_tpl',{head:L(u.head),skills:joinL(offs.map(skn))});
+ return `<div class="wrap page">${crumbs([[t('nav_home'),''],[t('nav_explore'),'explore'],[uname(u)]])}<div class="prof"><div>
+  <div class="ph">${av(u,104)}<div class="ph-t"><h1>${esc(uname(u))}${ic('verified','vf')}</h1><p class="head">${esc(L(u.head))}</p>
+   <div class="facts">${stars(r.avg,r.n)}<span class="dot"></span><span>${pl(taught(id),'sessions')}</span><span class="dot"></span>${ic('place')}<span>${esc(L(COUNTRIES[u.c]))}</span></div>
+   <div class="facts">${ic('translate')}<span>${t('speaks')}: ${u.langs.map(i=>L(LANGS[i])).join(ar()?'، ':', ')}</span></div></div>
+   ${id?`<button class="btn ${S.saved.has(id)?'tonal':''}" data-fav="${id}">${ic(S.saved.has(id)?'fav':'favo')}${S.saved.has(id)?t('saved_teacher'):t('save_teacher')}</button>`:''}</div>
+  <div class="badges"><div class="bdg">${ic('verified')}<div><b>${t('verified')}</b><span>${t('verified_d')}</span></div></div>
+   <div class="bdg">${ic('clock')}<div><b>${t('responds')}</b><span>${t('responds_d')}</span></div></div>
+   <div class="bdg">${ic('school')}<div><b>${t('member_since',{y:nf(u.since).replace(/,/g,'')})}</b><span>${t('member_since_d')}</span></div></div></div>
+  <section class="psec"><h2>${t('about')}</h2><p>${esc(about)}</p></section>
+  <section class="psec"><h2>${t('skills_offered')}</h2><div class="olist">${offs.map(o=>`<button class="orow ${o.id===S.book.offer?'on':''}" data-pick="${o.id}">${skCover(o)?`<span class="thumb">${skCover(o)}</span>`:`<span class="cic sm" style="--h:${catOf(o).h}">${ic(catOf(o).icon)}</span>`}
+   <span class="ot"><b>${esc(skn(o))}</b><span class="muted small">${t('lv_'+o.level)} · ${exp(o.years)}</span><span class="muted small">${esc(L(SK[o.skill].desc))}</span></span>${credit(o.price)}${id?'<span class="rdot"></span>':''}</button>`).join('')}</div></section>
+  <section class="psec"><div class="rv-h"><h2 style="margin:0">${t('reviews')}</h2>${stars(r.avg,r.n)}</div><div class="rv-grid">
+   <div class="dist">${[5,4,3,2,1].map(n=>{const c=revs.filter(v=>v.stars===n).length;return `<div><span>${nf(n)}</span>${ic('star','vf')}<span class="bar"><i style="width:${revs.length?c/revs.length*100:0}%"></i></span><span>${nf(c)}</span></div>`}).join('')}</div>
+   <div>${revs.slice(0,S.allRev?99:4).map(v=>`<div class="rv"><div class="rv-top">${av(U[v.from],40)}<div class="grow"><b>${esc(uname(U[v.from]))}</b><div class="muted small">${fD(v.d,{month:'long',year:'numeric'})}</div></div>${rvStars(v.stars)}</div><p>${esc(L(v.txt))}</p></div>`).join('')}
+   ${revs.length>4&&!S.allRev?`<button class="btn" data-allrev>${t('show_all_reviews',{n:nf(revs.length)})}</button>`:''}</div></div></section>
+ </div><aside class="book">${id?vBook(u):`<div class="bcard"><p class="muted">${t('own_profile')}</p><button class="btn filled block" style="margin-top:16px" data-go="teaching">${t('manage_skills')}</button></div>`}</aside></div></div>`}
+function vBook(u){const o=OFF[S.book.offer],r=rating(u.id),days=[];
+ for(let i=0;i<14;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const sl=freeSlots(u.id,d);days.push({d,sl,open:sl.some(s=>!s.busy)})}
+ if(S.book.day==null||!days[S.book.day]||!days[S.book.day].sl.length){const f=days.findIndex(x=>x.open);S.book.day=f<0?0:f}
+ const day=days[S.book.day],pick=day.sl.find(s=>s.key===S.book.key&&!s.busy),short=S.bal<o.price;
+ return `<div class="bcard">${skCover(o)?`<div class="b-cover">${skCover(o)}</div>`:''}<div class="b-top"><div>${credit(o.price)} <span class="muted">${t('per_session')}</span></div>${stars(r.avg,r.n)}</div>
+ <div class="b-skill"><span class="cic sm" style="--h:${catOf(o).h}">${ic(catOf(o).icon)}</span><div><b>${esc(skn(o))}</b><div class="muted small">${t('lv_'+o.level)} · ${esc(uname(u))}</div></div></div>
+ <div class="b-lbl">${t('choose_date')}<span class="muted small">${fD(day.d,{month:'long',year:'numeric'})}</span></div>
+ <div class="dstrip" role="listbox">${days.map((x,i)=>`<button class="dpill ${i===S.book.day?'on':''}" data-day="${i}" ${x.sl.length?'':'disabled'} aria-label="${dLong(x.d)}"><span>${fD(x.d,{weekday:'short'})}</span><b>${fD(x.d,{day:'numeric'})}</b><i>${fD(x.d,{month:'short'})}</i></button>`).join('')}</div>
+ <div class="b-lbl">${t('choose_time')}<span class="muted small">${t('tz')}</span></div>
+ <div class="tgrid">${day.sl.length?day.sl.map(s=>`<button class="tchip ${pick&&pick.key===s.key?'on':''}" data-slot="${s.key}" ${s.busy?'disabled':''}>${tm(s.s)} – ${tm(s.e)}${s.busy?`<small>${t(s.mine?'requested':'booked')}</small>`:''}</button>`).join(''):`<span class="muted small">${t('no_slots')}</span>`}</div>
+ <div class="b-sum"><div><span>${t('duration')}</span><span>${pl(2,'hours')}</span></div><div><span>${t('price')}</span>${credit(o.price)}</div>
+ <div class="tot"><span>${t('balance_after')}</span>${credit(S.bal-o.price)}</div></div>
+ ${short?`<div class="warnbox">${t('not_enough',{n:pl(o.price-S.bal,'credits')})}</div>`:''}
+ <button class="btn filled lg block" data-book ${!pick||short?'disabled':''}>${pick?t('request_btn'):t('pick_time_first')}</button>
+ <p class="b-note">${ic('shield')}${t('not_charged')}</p></div>`}
+/* ---------- my learning ---------- */
+const dbox=d=>`<div class="dbox"><span>${fD(d,{month:'short'})}</span><b>${fD(d,{day:'numeric'})}</b><i>${fD(d,{weekday:'short'})}</i></div>`;
+function sitem(r,acts,role){const o=OFF[r.offer],u=U[role==='learn'?r.to:r.from],c=catOf(o);
+ return `<div class="sitem">${dbox(r.start)}${skCover(o)?`<span class="thumb lg">${skCover(o)}</span>`:''}<div class="sbody"><div class="eyebrow">${L(c)}</div><h3>${esc(skn(o))}</h3>
+ <div class="who">${av(u,24)}<span>${t('with')} <a data-go="teacher/${u.id}">${esc(uname(u))}</a></span></div>
+ <div class="sinfo">${ic('clock')}${tm(r.start)} – ${tm(r.end)} · ${pl(2,'hours')} · ${credit(r.credits)}</div></div><div class="sact">${acts}</div></div>`}
+function vLearning(){const ses=mySessions('learn'),up=ses.filter(x=>x.s.status==='Scheduled').sort((a,b)=>a.r.start-b.r.start),past=ses.filter(x=>x.s.status==='Completed').sort((a,b)=>b.r.start-a.r.start);
+ const rq=S.reqs.filter(r=>r.from===0&&['Pending','Declined','Cancelled'].includes(r.status)).sort((a,b)=>b.created-a.created),tab=S.tab;
+ const tabs=[['upcoming',up.length],['requests',rq.length],['past',past.length]];let body;
+ if(tab==='upcoming')body=up.length?up.map(({s,r})=>sitem(r,`<span class="status s-Accepted">${t('st_Accepted')}</span><button class="btn text sm" data-copy>${ic('link')}${t('copy_link')}</button><button class="btn sm" data-complete="${s.id}">${ic('check')}${t('mark_complete')}</button><button class="btn filled sm" data-copy>${ic('video')}${t('join')}</button>`,'learn')).join(''):empty('event',t('empty_up'),t('empty_up_d'),`<button class="btn filled" data-go="explore">${t('find_teacher')}</button>`);
+ if(tab==='requests')body=rq.length?rq.map(r=>sitem(r,`<span class="status s-${r.status}">${t('st_'+r.status)}</span>${r.status==='Pending'?`<button class="btn danger sm" data-cancel="${r.id}">${t('cancel_req')}</button>`:`<button class="btn sm" data-go="teacher/${r.to}">${t('book_again')}</button>`}`,'learn')).join(''):empty('swap',t('empty_req'),t('empty_req_d'));
+ if(tab==='past')body=past.length?past.map(({s,r})=>sitem(r,`${S.rated[s.id]?`<span class="muted small">${t('you_rated')}</span>${rvStars(S.rated[s.id])}`:`<button class="btn tonal sm" data-rate="${s.id}">${ic('star')}${t('rate')}</button>`}<button class="btn sm" data-go="teacher/${r.to}">${t('book_again')}</button>`,'learn')).join(''):empty('event',t('empty_past'),t('empty_up_d'));
+ return `<div class="wrap page"><h1 style="font-size:34px">${t('nav_learning')}</h1><p class="muted">${t('learning_sub')}</p>
+ <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${tab===k?'on':''}" data-tab="${k}">${t(k)}<span class="n">${nf(n)}</span></button>`).join('')}</div><div class="slist">${body}</div></div>`}
+/* ---------- teaching ---------- */
+function vTeaching(){const inc=incoming().sort((a,b)=>a.start-b.start),up=mySessions('teach').filter(x=>x.s.status==='Scheduled').sort((a,b)=>a.r.start-b.r.start);
+ const mine=OFF.filter(o=>o.user===0),month=S.ledger.filter(x=>x.type==='Credit'&&Date.now()-x.d<30*864e5).reduce((a,b)=>a+b.amt,0);
+ const learners=new Set(S.reqs.filter(r=>r.to===0&&r.status==='Completed').map(r=>r.from)).size,me=rating(0);
+ return `<div class="wrap page"><div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">${t('nav_teaching')}</h1><p class="muted">${t('teaching_sub')}</p></div>
+  <button class="btn" data-go="teacher/0">${ic('person')}${t('view_profile')}</button></div>
+ <div class="kpis"><div class="kpi"><div class="l">${t('kpi_earned')}</div><b>${COIN}${nf(month)}</b></div><div class="kpi"><div class="l">${t('kpi_learners')}</div><b>${nf(learners)}</b></div>
+  <div class="kpi"><div class="l">${t('kpi_rating')}</div><b>${ic('star','vf')}${me.avg.toFixed(1)}<span class="muted small" style="font-weight:500">${pl(me.n,'reviews')}</span></b></div></div>
+ <div class="two"><div><div class="panel"><div class="panel-h"><h2>${t('incoming')}</h2>${inc.length?`<span class="status s-Pending">${nf(inc.length)}</span>`:''}</div>
+  ${inc.length?inc.map(r=>{const u=U[r.from];return `<div class="row">${av(u,44)}<div class="grow"><b>${esc(uname(u))}</b> <span class="muted">· ${esc(skn(OFF[r.offer]))}</span>
+   <div class="muted small">${dLong(r.start)} · ${tm(r.start)} – ${tm(r.end)}</div></div><button class="btn text sm" data-decline="${r.id}">${t('decline')}</button><button class="btn filled sm" data-accept="${r.id}">${t('accept')}</button></div>`}).join('')
+  :`<div class="pad">${empty('check',t('no_incoming'),t('no_incoming_d'))}</div>`}</div>
+  <div class="panel"><div class="panel-h"><h2>${t('teach_upcoming')}</h2></div>${up.length?up.map(({r})=>{const u=U[r.from];return `<div class="row">${dbox(r.start)}<div class="grow"><b>${esc(skn(OFF[r.offer]))}</b>
+   <div class="muted small">${t('with')} ${esc(uname(u))} · ${tm(r.start)} – ${tm(r.end)}</div></div><button class="btn filled sm" data-copy>${ic('video')}${t('join')}</button></div>`}).join(''):`<div class="pad muted">${t('none_sched')}</div>`}</div></div>
+  <div class="panel"><div class="panel-h"><h2>${t('your_skills')}</h2><button class="btn sm" data-addskill>${ic('add')}${t('add_skill')}</button></div>
+  ${mine.map(o=>`<div class="row"><span class="cic sm" style="--h:${catOf(o).h}">${ic(catOf(o).icon)}</span><div class="grow"><b>${esc(skn(o))}</b><div class="muted small">${t('lv_'+o.level)} · ${exp(o.years)}</div></div>${credit(o.price)}
+   <button class="ibtn" data-editskill="${o.id}" aria-label="${t('edit')}">${ic('edit')}</button><button class="ibtn" data-delskill="${o.id}" aria-label="${t('remove')}">${ic('del')}</button></div>`).join('')}</div></div></div>`}
+/* ---------- wallet ---------- */
+function vWallet(){const e=S.ledger.filter(x=>x.type!=='Debit').reduce((a,b)=>a+b.amt,0),sp=S.ledger.filter(x=>x.type==='Debit').reduce((a,b)=>a+b.amt,0);
+ const det=x=>{if(x.type==='Bonus')return t('welcome_bonus');const r=S.reqs.find(q=>q.id===x.req);const v={skill:skn(OFF[r.offer]),name:uname(U[x.type==='Credit'?r.from:r.to])};return t(x.type==='Credit'?'taught_x':'learned_x',v)};
+ return `<div class="wrap page"><h1 style="font-size:34px">${t('nav_wallet')}</h1><p class="muted">${t('wallet_sub')}</p>
+ <div class="wal"><div class="balcard"><div class="bal-art">${coin3d(96)}</div><div style="opacity:.85">${t('balance')}</div><b>${COIN}${nf(S.bal)}</b><div style="opacity:.85">${t('avail_credits')}</div></div>
+  <div class="kpi"><div class="l">${t('earned')}</div><b class="pos">+${nf(e)}</b></div><div class="kpi"><div class="l">${t('spent')}</div><b>−${nf(sp)}</b></div></div>
+ <div class="two"><div class="panel"><div class="panel-h"><h2>${t('history')}</h2></div><table class="table"><thead><tr><th>${t('date')}</th><th>${t('details')}</th><th>${t('type')}</th><th class="end">${t('amount')}</th></tr></thead><tbody>
+  ${[...S.ledger].sort((a,b)=>b.d-a.d).map(x=>`<tr><td class="muted">${fD(x.d,{day:'numeric',month:'short',year:'numeric'})}</td><td>${esc(det(x))}</td><td>${t('tx_'+x.type)}</td><td class="end ${x.type==='Debit'?'neg':'pos'}"><bdi>${x.type==='Debit'?'−':'+'}${nf(x.amt)}</bdi></td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><div class="panel-h"><h2>${t('how_credits')}</h2></div>${['hc1','hc2','hc3'].map(k=>`<div class="hc">${ic('check')}<span>${t(k)}</span></div>`).join('')}<div style="height:8px"></div></div></div></div>`}
+/* ---------- brand guidelines ---------- */
+Object.assign(TR,{brand:['Brand','الهوية البصرية'],tagline:['Trade what you know.','بادِل ما تعرفه.'],brand_sub:['The SkillSwap identity: logo, colour, type and 3D style.','هوية SkillSwap: الشعار والألوان والخطوط والأسلوب ثلاثي الأبعاد.'],
+ b_logo:['Logo','الشعار'],b_logo_d:['Two arrows trading places, with a gold credit coin. Keep clear space equal to the coin around the mark.','سهمان يتبادلان الأماكن مع عملة ذهبية. اترك حول الشعار مساحة فارغة بحجم العملة.'],
+ b_app:['App icon','أيقونة التطبيق'],b_on_light:['On light','على خلفية فاتحة'],b_on_dark:['On dark','على خلفية داكنة'],b_on_brand:['On brand blue','على الأزرق'],
+ b_color:['Colour','الألوان'],b_color_d:['Swap Blue leads. Coin Gold is reserved for credits and rewards. Click a swatch to copy it.','الأزرق هو اللون الأساسي، والذهبي مخصص للنقاط والمكافآت. اضغط على أي لون لنسخه.'],
+ b_type:['Typography','الخطوط'],b_type_d:['DM Sans for Latin text and IBM Plex Sans Arabic for Arabic. Both are open-source Google Fonts.','DM Sans للنصوص اللاتينية وIBM Plex Sans Arabic للعربية، وكلاهما من خطوط Google المجانية.'],
+ b_3d:['3D style','الأسلوب ثلاثي الأبعاد'],b_3d_d:['Soft, rounded clay shapes lit from the top left, in brand blue with gold accents. Objects float on clean backgrounds with gentle shadows.','أشكال طينية ناعمة ومستديرة بإضاءة من أعلى اليسار، باللون الأزرق مع لمسات ذهبية، تطفو على خلفيات نظيفة بظلال خفيفة.'],
+ r1:['Rounded, friendly forms','أشكال مستديرة وودودة'],r2:['Brand blue and gold first','الأزرق والذهبي أولاً'],r3:['No text inside images','لا نصوص داخل الصور'],copied:['Copied {c}','تم نسخ {c}']});
+const SWATCH=[['Swap Blue','الأزرق الأساسي','#0B57D0'],['Deep Blue','الأزرق الداكن','#0842A0'],['Sky','السماوي','#D3E3FD'],['Coin Gold','الذهبي','#F6B400'],
+ ['Mint','النعناعي','#1EA672'],['Coral','المرجاني','#FF6B57'],['Ink','الحبر','#1F1F1F'],['Paper','الورقي','#F8FAFD']];
+function vBrand(){const wm=HAS.has('logo-wordmark.png')?`<img src="assets/logo-wordmark.png" alt="SkillSwap" style="height:52px;width:auto">`:`<span class="wm">${MARK}SkillSwap</span>`;
+ return `<div class="wrap page">${crumbs([[t('nav_home'),''],[t('brand')]])}
+ <div class="bhero">${HAS.has('logo-3d.png')?img('logo-3d.png').replace('<img','<img style="width:140px;height:140px;object-fit:contain"'):MARK}<div class="grow"><h1>SkillSwap</h1><p>${t('tagline')}</p><p style="font-size:15px;margin-top:14px">${t('brand_sub')}</p></div>
+  <div style="position:relative;width:180px;height:160px" aria-hidden="true"><span style="position:absolute;top:0;inset-inline-start:30px">${orb('#ffe27a','#c47a00',90)}</span><span style="position:absolute;bottom:0;inset-inline-start:0">${coin3d(96)}</span><span style="position:absolute;bottom:20px;inset-inline-end:0">${cube(200,70)}</span></div></div>
+ <section class="bsec"><h2>${t('b_logo')}</h2><p>${t('b_logo_d')}</p><div class="bgrid">
+  <div class="btile">${wm}<span class="muted small">${t('b_on_light')}</span></div><div class="btile dark">${wm}<span class="small" style="opacity:.7">${t('b_on_dark')}</span></div>
+  <div class="btile blue">${wm}<span class="small" style="opacity:.8">${t('b_on_brand')}</span></div>
+  <div class="btile">${HAS.has('logo-3d.png')?img('logo-3d.png').replace('<img','<img style="width:96px;height:96px;object-fit:contain"'):MARK.replace('class="mark"','class="mark" style="width:96px;height:96px"')}<span class="muted small">${t('b_app')}</span></div></div></section>
+ <section class="bsec"><h2>${t('b_color')}</h2><p>${t('b_color_d')}</p><div class="bgrid">${SWATCH.map(([e,a,h])=>`<button class="sw" data-hex="${h}"><i style="background:${h}"></i><div><b>${ar()?a:e}</b><span>${h}</span></div></button>`).join('')}</div></section>
+ <section class="bsec"><h2>${t('b_type')}</h2><p>${t('b_type_d')}</p><div class="tyrow">
+  <div class="ty" style="font-family:'DM Sans',sans-serif"><div class="big">Aa</div><h3 style="margin-top:12px">DM Sans</h3><div class="w"><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">Semibold</span><span style="font-weight:700">Bold</span></div></div>
+  <div class="ty" dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif"><div class="big">أب</div><h3 style="margin-top:12px">IBM Plex Sans Arabic</h3><div class="w"><span style="font-weight:400">عادي</span><span style="font-weight:500">متوسط</span><span style="font-weight:600">شبه عريض</span><span style="font-weight:700">عريض</span></div></div></div></section>
+ <section class="bsec"><h2>${t('b_3d')}</h2><p>${t('b_3d_d')}</p><div class="s3d">${CATS.map(c=>cat3d(c)).join('')}${coin3d(80)}${orb('#8ab8ff','#0b57d0',80)}${cube(150,70)}</div>
+  <div class="rules"><div class="rule"><b>${ic('check')}${t('r1')}</b></div><div class="rule"><b>${ic('check')}${t('r2')}</b></div><div class="rule no"><b>${ic('close')}${t('r3')}</b></div></div></section></div>`}
+document.addEventListener('mousemove',e=>{const a=e.target.closest&&e.target.closest('.hero')&&$('.art3d');if(!a)return;const r=a.getBoundingClientRect();
+ a.style.setProperty('--mx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width/2))).toFixed(3));a.style.setProperty('--my',Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height/2))).toFixed(3))});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-hex]');if(!s)return;navigator.clipboard&&navigator.clipboard.writeText(s.dataset.hex).catch(()=>{});snack(t('copied',{c:s.dataset.hex}))});
+/* ---------- dialogs ---------- */
+function dSent(r){const u=U[r.to];return `<div class="center"><div class="okbig">${ic('check')}</div><h2>${t('sent_t')}</h2><p class="muted">${t('sent_d',{name:esc(first(u))})}</p>
+ <div class="sumbox">${dbox(r.start)}<div class="grow"><b>${esc(skn(OFF[r.offer]))}</b><div class="muted small">${t('with')} ${esc(uname(u))}</div><div class="muted small">${tm(r.start)} – ${tm(r.end)}</div></div>${credit(r.credits)}</div></div>
+ <div class="d-act"><button class="btn text" data-closed>${t('done')}</button><button class="btn filled" data-go="learning" data-tabgo="requests">${t('go_learning')}</button></div>`}
+function dReview(sid){const r=S.reqs.find(x=>x.id===sid),u=U[r.to];return `<div class="center"><div style="display:flex;justify-content:center;margin-bottom:12px">${av(u,64)}</div><h2>${t('review_t',{name:esc(first(u))})}</h2>
+ <div class="spick" role="radiogroup">${[1,2,3,4,5].map(i=>`<button data-star="${i}" aria-label="${i}">${ic('star')}</button>`).join('')}</div></div>
+ <div class="field"><textarea class="inp" id="rtext" maxlength="1000" placeholder="${t('review_ph')}"></textarea></div>
+ <div class="d-act"><button class="btn text" data-closed>${t('cancel')}</button><button class="btn filled" id="pub" data-publish="${sid}" disabled>${t('publish')}</button></div>`}
+function dSkill(id){const o=id!=null?OFF[id]:null,used=OFF.filter(x=>x.user===0).map(x=>x.skill);
+ return `<h2>${o?t('edit_skill'):t('add_skill')}</h2>
+ <div class="field"><label for="fs">${t('skill')}</label><select class="inp" id="fs" ${o?'disabled':''}><option value="">${t('select_skill')}</option>${CATS.map((c,i)=>`<optgroup label="${L(c)}">${SK.filter(s=>s.cat===i&&(!used.includes(s.id)||(o&&o.skill===s.id))).map(s=>`<option value="${s.id}" ${o&&o.skill===s.id?'selected':''}>${esc(L(s.name))}</option>`).join('')}</optgroup>`).join('')}</select><div class="err" id="es"></div></div>
+ <div class="field"><label for="fl">${t('level')}</label><select class="inp" id="fl">${LV.map(l=>`<option value="${l}" ${o&&o.level===l?'selected':''}>${t('lv_'+l)}</option>`).join('')}</select></div>
+ <div class="frow"><div class="field"><label for="fp">${t('price_field')}</label><input class="inp" id="fp" type="number" inputmode="numeric" min="1" max="20" value="${o?o.price:2}"><div class="err" id="ep"></div></div>
+ <div class="field"><label for="fy">${t('years')}</label><input class="inp" id="fy" type="number" inputmode="numeric" min="0" max="60" value="${o?o.years:1}"><div class="err" id="ey"></div></div></div>
+ <div class="d-act"><button class="btn text" data-closed>${t('cancel')}</button><button class="btn filled" data-saveskill="${o?o.id:''}">${t('save')}</button></div>`}
+/* ---------- render ---------- */
+function render(){const h=document.documentElement;h.lang=S.lang;h.dir=ar()?'rtl':'ltr';h.dataset.theme=S.theme;
+ const v={home:vHome,explore:vExplore,teacher:vTeacher,learning:vLearning,teaching:vTeaching,wallet:vWallet,brand:vBrand}[S.route.name]||vHome;
+ $('#root').innerHTML=header()+`<main>${v()}</main>`+footer()+bnav();
+ document.title='SkillSwap'+(S.route.name!=='home'?' · '+({explore:t('nav_explore'),teacher:S.route.id!=null&&U[S.route.id]?uname(U[S.route.id]):'',learning:t('nav_learning'),teaching:t('nav_teaching'),wallet:t('nav_wallet')}[S.route.name]||''):'');
+ paint();onScroll()}
+function paint(){$('#ov').innerHTML=(S.dialog?`<div class="scrim" data-closed></div><div class="dialog" role="dialog" aria-modal="true">${S.dialog()}</div>`:'')+
+ (S.snack?`<div class="snack" role="status"><span>${esc(S.snack.msg)}</span>${S.snack.undo?`<button data-undo>${t('undo')}</button>`:''}</div>`:'')}
+function snack(msg,undo){S.snack={msg,undo};clearTimeout(snack.tm);snack.tm=setTimeout(()=>{S.snack=null;paint()},5000);paint()}
+function onScroll(){const tp=$('.top');tp&&tp.classList.toggle('sc',scrollY>4)}
+function parse(){const p=location.hash.replace(/^#\/?/,'').split('/'),n=p[0]||'home';
+ S.route={name:['home','explore','teacher','learning','teaching','wallet','brand'].includes(n)?n:'home',id:p[1]!=null?+p[1]:null,o:p[2]!=null?+p[2]:null};
+ if(S.route.name==='teacher'&&S.route.o!=null)S.book={teacher:S.route.id,offer:S.route.o,day:null,key:null};S.allRev=false}
+function go(path){S.menu=null;S.dialog=null;if(location.hash==='#/'+path){render();scrollTo(0,0)}else location.hash='/'+path}
+addEventListener('hashchange',()=>{parse();render();scrollTo(0,0)});addEventListener('scroll',onScroll,{passive:true});
+/* ---------- actions ---------- */
+function respond(id,ok){const r=S.reqs.find(x=>x.id===id);if(ok&&busyAt(0,r.start,r.end,id))return snack(t('conflict'));
+ r.status=ok?'Accepted':'Declined';let s=null;if(ok){s={id:r.id,req:r.id,status:'Scheduled',link:meetLink()};S.sessions.push(s)}render();
+ snack(ok?t('accepted_snack'):t('declined_snack'),()=>{r.status='Pending';if(s)S.sessions=S.sessions.filter(x=>x!==s);render()})}
+function book(){const o=OFF[S.book.offer],[slot,ts]=S.book.key.split('|').map(Number),s=new Date(ts),e=new Date(ts+AV[slot].len*36e5);
+ if(S.bal<o.price||busyAt(o.user,s,e)||mineAt(o.user,s))return render();
+ const r={id:RID++,from:0,to:o.user,offer:o.id,slot,credits:o.price,status:'Pending',created:new Date(),start:s,end:e};S.reqs.push(r);S.book.key=null;
+ S.dialog=()=>dSent(r);render()}
+function complete(sid){const s=S.sessions.find(x=>x.id===sid),r=S.reqs.find(x=>x.id===s.req);if(S.bal<r.credits)return snack(t('not_enough',{n:pl(r.credits-S.bal,'credits')}));
+ s.status='Completed';r.status='Completed';S.bal-=r.credits;S.ledger.push({d:new Date(),type:'Debit',amt:r.credits,req:r.id});S.tab='past';render();snack(t('completed_snack',{n:pl(r.credits,'credits')}))}
+function cancelReq(id){const r=S.reqs.find(x=>x.id===id);r.status='Cancelled';render();snack(t('req_cancelled'),()=>{r.status='Pending';render()})}
+function saveSkill(id){const fs=$('#fs'),fp=$('#fp'),fy=$('#fy'),price=Number(fp.value),years=Number(fy.value);let bad=false;
+ const chk=(c,inp,el,msg)=>{inp.classList.toggle('bad',!c);$(el).textContent=c?'':msg;if(!c)bad=true};
+ chk(!!id||fs.value!=='',fs,'#es',t('err_skill'));chk(Number.isInteger(price)&&price>=1&&price<=20,fp,'#ep',t('err_price'));chk(Number.isInteger(years)&&years>=0&&years<=60,fy,'#ey',t('err_years'));
+ if(bad)return;const d={level:$('#fl').value,price,years};
+ if(id)Object.assign(OFF[+id],d);else OFF.push({id:OFF.length,user:0,skill:+fs.value,...d});S.dialog=null;render();snack(t('skill_saved'))}
+function delSkill(id){const o=OFF[id];if(S.reqs.some(r=>r.offer===id&&['Pending','Accepted'].includes(r.status)))return snack(t('in_use'));
+ const prev=o.user;o.user=-1;render();snack(t('removed',{s:skn(o)}),()=>{o.user=prev;render()})}
+/* ---------- events ---------- */
+let stars_=0;
+document.addEventListener('click',e=>{const c=a=>e.target.closest('['+a+']');let x;
+ if(S.menu&&!c('data-menu')&&!e.target.closest('.menu')){S.menu=null;render()}
+ if(x=c('data-fav')){e.stopPropagation();const id=+x.dataset.fav;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);render();snack(S.saved.has(id)?t('saved_snack'):t('unsaved_snack'));return}
+ if(x=c('data-open')){const o=OFF[+x.dataset.open];go(`teacher/${o.user}/${o.id}`);return}
+ if(x=c('data-tabgo'))S.tab=x.dataset.tabgo;
+ if(x=c('data-go')){e.preventDefault();go(x.dataset.go);return}
+ if(x=c('data-cat')){S.f.cat=x.dataset.cat==='all'?null:+x.dataset.cat;S.f.q='';S.route.name==='explore'?render():go('explore');return}
+ if(x=c('data-q')){S.f={...S.f,q:x.dataset.q,cat:null};go('explore');return}
+ if(x=c('data-menu')){S.menu=S.menu===x.dataset.menu?null:x.dataset.menu;render();return}
+ if(c('data-lang')){S.lang=ar()?'en':'ar';LS.ss_lang=S.lang;S.menu=null;render();return}
+ if(c('data-themebtn')){S.theme=S.theme==='dark'?'light':'dark';LS.ss_theme=S.theme;S.menu=null;render();return}
+ if(c('data-signout')){S.menu=null;render();snack(t('demo_only'));return}
+ if(c('data-week')){S.f.week=!S.f.week;render();return}
+ if(c('data-clear')){S.f={q:'',cat:null,price:0,rating:0,level:'',week:false,sort:S.f.sort};render();return}
+ if(c('data-allrev')){S.allRev=true;render();return}
+ if(x=c('data-pick')){if(!S.route.id)return;S.book.offer=+x.dataset.pick;render();return}
+ if(x=c('data-day')){S.book.day=+x.dataset.day;S.book.key=null;render();return}
+ if(x=c('data-slot')){S.book.key=x.dataset.slot;render();return}
+ if(c('data-book')){book();return}
+ if(x=c('data-tab')){S.tab=x.dataset.tab;render();return}
+ if(x=c('data-accept')){respond(+x.dataset.accept,true);return}
+ if(x=c('data-decline')){respond(+x.dataset.decline,false);return}
+ if(x=c('data-cancel')){cancelReq(+x.dataset.cancel);return}
+ if(x=c('data-complete')){complete(+x.dataset.complete);return}
+ if(c('data-copy')){navigator.clipboard&&navigator.clipboard.writeText('https://'+meetLink()).catch(()=>{});snack(t('link_copied'));return}
+ if(x=c('data-rate')){stars_=0;const id=+x.dataset.rate;S.dialog=()=>dReview(id);paint();return}
+ if(x=c('data-star')){stars_=+x.dataset.star;document.querySelectorAll('[data-star]').forEach(b=>b.classList.toggle('on',+b.dataset.star<=stars_));$('#pub').disabled=false;return}
+ if(x=c('data-publish')){const id=+x.dataset.publish,r=S.reqs.find(q=>q.id===id);S.rated[id]=stars_;REV.unshift({to:r.to,from:0,stars:stars_,txt:{en:$('#rtext').value||RT[3].en,ar:$('#rtext').value||RT[3].ar},d:new Date()});S.dialog=null;render();snack(t('published'));return}
+ if(c('data-addskill')){S.dialog=()=>dSkill(null);paint();return}
+ if(x=c('data-editskill')){const id=+x.dataset.editskill;S.dialog=()=>dSkill(id);paint();return}
+ if(x=c('data-saveskill')){saveSkill(x.dataset.saveskill);return}
+ if(x=c('data-delskill')){delSkill(+x.dataset.delskill);return}
+ if(c('data-closed')){S.dialog=null;paint();return}
+ if(c('data-undo')){const u=S.snack&&S.snack.undo;S.snack=null;paint();u&&u();return}});
+document.addEventListener('submit',e=>{if(!e.target.matches('[data-search]'))return;e.preventDefault();S.f={...S.f,q:e.target.q.value.trim(),cat:null};go('explore')});
+document.addEventListener('change',e=>{const k=e.target.dataset.f;if(!k)return;const v=e.target.value;S.f[k]=k==='level'||k==='sort'?v:Number(v);render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.dialog){S.dialog=null;paint()}else if(S.menu){S.menu=null;render()}}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.ocard')){e.preventDefault();e.target.click()}
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const i=document.querySelector('[data-search] input');if(i){e.preventDefault();i.focus()}}});
+seed();parse();render();
+</script>
+</body>
+</html>

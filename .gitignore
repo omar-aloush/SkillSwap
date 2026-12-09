@@ -1,0 +1,14 @@
+# OS metadata
+.DS_Store
+**/.DS_Store
+
+# Node dependencies (and docs/node_modules symlink)
+node_modules/
+**/node_modules/
+docs/node_modules
+
+# .NET build artifacts
+**/bin/
+**/obj/
+*.user
+*.suo
