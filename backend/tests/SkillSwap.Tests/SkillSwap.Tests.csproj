@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\SkillSwap.Services\SkillSwap.Services.csproj" />
+    <ProjectReference Include="..\..\src\SkillSwap.Web\SkillSwap.Web.csproj" />
   </ItemGroup>
 
 </Project>

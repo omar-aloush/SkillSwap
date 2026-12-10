@@ -1,0 +1,39 @@
+@page "/profile"
+@model ProfileModel
+@{
+    ViewData["Title"] = C.T("nav_profile");
+    var me = C.Me; var p = Model.P; var here = Uri.EscapeDataString("/profile");
+}
+<div class="wrap page">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_profile")</h1><p class="muted">@C.T("profile_sub")</p></div></div>
+    <div class="two">
+        <form class="panel pad" method="post" asp-page-handler="Save" novalidate>
+            <div class="row" style="padding:0;border:0;margin-bottom:8px">@U.Avatar(me, 72)<div><h2>@C.Name(me)</h2><span class="muted small">@me.Email · @me.Role</span></div></div>
+            <div class="frow">
+                <div class="field"><label for="pf">@C.T("first_name")</label><input id="pf" name="P.First" class="inp @Model.Bad("first")" value="@p.First" />@if (Model.Err("first") is { } e1) { <div class="err" role="alert">@e1</div> }</div>
+                <div class="field"><label for="pl">@C.T("last_name")</label><input id="pl" name="P.Last" class="inp @Model.Bad("last")" value="@p.Last" />@if (Model.Err("last") is { } e2) { <div class="err" role="alert">@e2</div> }</div>
+            </div>
+            <div class="frow">
+                <div class="field"><label for="pc">@C.T("country")</label><select id="pc" name="P.Country" class="inp">@for (var i = 0; i < K.Countries.Count; i++) { <option value="@i" selected="@(p.Country == i)">@C.L(K.Countries[i])</option> }</select></div>
+                <div class="field"><label for="pt">@C.T("timezone")</label><select id="pt" name="P.Tz" class="inp">@foreach (var z in K.TimeZones) { <option selected="@(p.Tz == z)">@z</option> }</select></div>
+            </div>
+            <div class="field"><label for="pb">@C.T("bio") (200)</label><textarea id="pb" name="P.Bio" class="inp @Model.Bad("bio")" maxlength="200">@p.Bio</textarea>@if (Model.Err("bio") is { } e3) { <div class="err" role="alert">@e3</div> }</div>
+            <div class="d-act"><button class="btn filled">@C.T("save_changes")</button></div>
+        </form>
+        <div>
+            <div class="panel pad"><h2>@C.T("appearance")</h2><div class="tabs" style="margin:12px 0 0">
+                <a class="@(C.Theme == "light" ? "on" : "")" href="/prefs/theme/light?r=@here">@C.T("theme_light")</a>
+                <a class="@(C.Theme == "dark" ? "on" : "")" href="/prefs/theme/dark?r=@here">@C.T("theme_dark")</a>
+                <a class="@(!C.Ar ? "on" : "")" href="/prefs/lang/en?r=@here">English</a>
+                <a class="@(C.Ar ? "on" : "")" href="/prefs/lang/ar?r=@here">العربية</a></div></div>
+            <form class="panel pad" method="post" asp-page-handler="Password" novalidate>
+                <h2>@C.T("change_pw")</h2>
+                <div class="field"><label for="pwc">@C.T("pw_current")</label><input id="pwc" name="Pw.Current" class="inp @Model.Bad("current")" type="password" autocomplete="current-password" />@if (Model.Err("current") is { } e4) { <div class="err" role="alert">@e4</div> }</div>
+                <div class="field"><label for="pwn">@C.T("pw_new")</label><input id="pwn" name="Pw.Next" class="inp @Model.Bad("next")" type="password" autocomplete="new-password" />@if (Model.Err("next") is { } e5) { <div class="err" role="alert">@e5</div> }</div>
+                <div class="field"><label for="pwr">@C.T("pw_confirm")</label><input id="pwr" name="Pw.Confirm" class="inp @Model.Bad("confirm")" type="password" autocomplete="new-password" />@if (Model.Err("confirm") is { } e6) { <div class="err" role="alert">@e6</div> }</div>
+                <div class="d-act"><button class="btn filled">@U.Icon("lock")@C.T("update_pw")</button></div>
+            </form>
+            <div class="panel pad"><h2>@C.T("db_mode")</h2><p class="muted" style="margin-top:8px">@C.T("db_mode_d")</p></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+@page
+@model ErrorModel
+@{ ViewData["Title"] = Model.Missing ? C.T("not_found_t") : C.T("error_t"); }
+<div class="wrap page">@U.Empty(Model.Missing ? C.T("not_found_t") : C.T("error_t"), Model.Missing ? C.T("not_found_d") : C.T("server_error"), "search", new Microsoft.AspNetCore.Html.HtmlString($"<a class=\"btn filled\" href=\"/\">{C.T("back_home")}</a>"))</div>

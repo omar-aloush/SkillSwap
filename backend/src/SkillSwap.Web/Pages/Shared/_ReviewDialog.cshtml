@@ -1,0 +1,15 @@
+@model ReviewDialog
+@{
+    var d = C.D; var other = d.User(d.OtherParty(Model.Request));
+}
+<a class="scrim" href="@Model.CloseUrl" aria-label="@C.T("close")"></a>
+<div class="dialog" role="dialog" aria-modal="true" aria-label="@C.T("review_t", ("name", C.First(other)))">
+    <form method="post" asp-page-handler="Review" asp-route-rid="@Model.Request.RequestID" novalidate>
+        <input type="hidden" name="tab" value="past" />
+        <div class="center"><div style="display:flex;justify-content:center;margin-bottom:12px">@U.Avatar(other, 64)</div><h2>@C.T("review_t", ("name", C.First(other)))</h2>
+            <div class="spick" role="radiogroup">@for (var i = 1; i <= 5; i++)
+            { <input type="radio" id="star@(i)" name="stars" value="@i" required /><label for="star@(i)" aria-label="@i">@U.Icon("star")</label> }</div></div>
+        <div class="field"><textarea name="text" class="inp" maxlength="1000" placeholder="@C.T("review_ph")" aria-label="@C.T("review_ph")"></textarea>@if (Model.Error is { } e) { <div class="err" role="alert">@e</div> }</div>
+        <div class="d-act"><a class="btn text" href="@Model.CloseUrl">@C.T("cancel")</a><button class="btn filled">@C.T("publish")</button></div>
+    </form>
+</div>

@@ -1,0 +1,32 @@
+@page "/wallet"
+@model WalletModel
+@{
+    ViewData["Title"] = C.T("nav_wallet");
+    var d = C.D; var me = C.Me;
+    var rows = d.Ledger.OrderByDescending(x => x.TransactionDate).ThenByDescending(x => x.TransactionID).ToList();
+    int Sign(LedgerRow x) => x.TransactionType == "Debit" || (x.TransactionType == "AdminAdjustment" && x.Direction < 0) ? -1 : 1;
+    var earned = rows.Where(x => Sign(x) > 0).Sum(x => x.Amount); var spent = rows.Where(x => Sign(x) < 0).Sum(x => x.Amount);
+    string Detail(LedgerRow x)
+    {
+        if (x.TransactionType == "Bonus") return C.T("welcome_bonus");
+        if (x.TransactionType == "AdminAdjustment") return C.T("admin_adj") + (string.IsNullOrEmpty(x.Note) ? "" : " · " + x.Note);
+        if (x.RequestID is not int rid || d.Request(rid) is not { } r) return "—";
+        var credit = x.TransactionType == "Credit";
+        return C.T(credit ? "taught_x" : "learned_x", ("skill", C.L(K.Skill(d.Offer(r.UserSkillID)!.SkillID))), ("name", C.Name(d.User(credit ? r.RequesterID : r.ReceiverID))));
+    }
+}
+<div class="wrap page">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_wallet")</h1><p class="muted">@C.T("wallet_sub")</p></div></div>
+    <div class="wal">
+        <div class="balcard"><div class="bal-art">@U.Coin3D(96)</div><div style="opacity:.85">@C.T("balance")</div><b>@U.Coin()@C.Nf(me.CreditBalance)</b><div style="opacity:.85">@C.T("avail_credits")</div></div>
+        <div class="kpi"><div class="l">@C.T("earned")</div><b class="pos">+@C.Nf(earned)</b></div>
+        <div class="kpi"><div class="l">@C.T("spent")</div><b>−@C.Nf(spent)</b></div>
+    </div>
+    <div class="two">
+        <div class="panel"><div class="panel-h"><h2>@C.T("history")</h2></div>
+            <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("date")</th><th>@C.T("details")</th><th>@C.T("type")</th><th class="end">@C.T("amount")</th></tr></thead>
+                <tbody>@foreach (var x in rows)
+                { <tr><td class="muted">@C.DateShort(x.TransactionDate)</td><td>@Detail(x)</td><td>@C.T("tx_" + x.TransactionType)</td><td class="end @(Sign(x) < 0 ? "neg" : "pos")"><bdi>@(Sign(x) < 0 ? "−" : "+")@C.Nf(x.Amount)</bdi></td></tr> }</tbody></table></div></div>
+        <div class="panel"><div class="panel-h"><h2>@C.T("how_credits")</h2></div>@foreach (var k in new[] { "hc1", "hc2", "hc3" }) { <div class="hc">@U.Icon("check")<span>@C.T(k)</span></div> }<div style="height:8px"></div></div>
+    </div>
+</div>

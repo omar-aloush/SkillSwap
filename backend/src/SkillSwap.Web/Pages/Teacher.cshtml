@@ -1,0 +1,99 @@
+@page "/teacher/{id:int}"
+@model TeacherModel
+@{
+    var d = C.D; var u = Model.Teacher!; var me = C.Me; var r = d.Rating(u.UserID);
+    ViewData["Title"] = C.Name(u);
+    var names = Model.Offers.Select(x => C.L(K.Skill(x.SkillID))).ToList();
+    var skills = names.Count < 2 ? string.Concat(names) : string.Join(C.Ar ? "، " : ", ", names.Take(names.Count - 1)) + C.T("and") + names[^1];
+    var revs = d.Reviews.Where(v => v.RevieweeID == u.UserID).OrderByDescending(v => v.CreatedAt).ToList();
+    var saved = C.Saved.Contains(u.UserID);
+}
+<div class="wrap page">
+    @U.Crumbs((C.T("nav_home"), "/"), (C.T("nav_explore"), "/explore"), (C.Name(u), null))
+    <div class="prof"><div>
+        <div class="ph">@U.Avatar(u, 104)<div class="ph-t"><h1>@C.Name(u)@U.Icon("verified", "vf")</h1><p class="head">@C.Head(u)</p>
+            <div class="facts">@U.Stars(r.Avg, r.N)<span class="dot"></span><span>@C.Pl(d.Taught(u.UserID), "sessions")</span><span class="dot"></span>@U.Icon("place")<span>@C.Country(u.Country)</span></div>
+            <div class="facts">@U.Icon("translate")<span>@C.T("speaks"): @string.Join(C.Ar ? "، " : ", ", C.LangsOf(u).Select(i => C.L(K.Languages[i])))</span></div></div>
+            @if (!Model.Mine)
+            {
+                <form method="post" asp-antiforgery="true" action="/act/save"><input type="hidden" name="id" value="@u.UserID" /><input type="hidden" name="r" value="@U.Here" />
+                    <button class="btn @(saved ? "tonal" : "")">@U.Icon(saved ? "fav" : "favo")@(saved ? C.T("saved_teacher") : C.T("save_teacher"))</button></form>
+            }
+        </div>
+        <div class="badges"><div class="bdg">@U.Icon("verified")<div><b>@C.T("verified")</b><span>@C.T("verified_d")</span></div></div>
+            <div class="bdg">@U.Icon("clock")<div><b>@C.T("responds")</b><span>@C.T("responds_d")</span></div></div>
+            <div class="bdg">@U.Icon("school")<div><b>@C.T("member_since", ("y", C.SinceOf(u).ToString()))</b><span>@C.T("member_since_d")</span></div></div></div>
+        <section class="psec"><h2>@C.T("about")</h2><p>@C.T("about_tpl", ("head", C.Head(u)), ("skills", skills))</p></section>
+        <section class="psec"><h2>@C.T("skills_offered")</h2><div class="olist">@foreach (var x in Model.Offers)
+        {
+            var sk = K.Skill(x.SkillID); var on = x.UserSkillID == Model.Offer?.UserSkillID;
+            <a class="orow @(on ? "on" : "")" href="/teacher/@u.UserID?o=@x.UserSkillID" aria-pressed="@(on ? "true" : "false")">@U.Thumb(sk)
+                <span class="ot"><b>@C.L(sk)</b><span class="muted small">@C.T("lv_" + x.ProficiencyLevel) · @C.Exp(C.Years(x))@(string.IsNullOrEmpty(x.Evidence) ? "" : $" · {C.T("evidence")}: {C.Evidence(x.Evidence)}")</span><span class="muted small">@C.Desc(sk)</span></span>
+                @U.Credit(x.RequiredCredits)@if (!Model.Mine) { <span class="rdot"></span> }</a>
+        }</div></section>
+        <section class="psec"><div class="rv-h"><h2 style="margin:0">@C.T("reviews")</h2>@U.Stars(r.Avg, r.N)</div>
+            @if (revs.Count > 0)
+            {
+                <div class="rv-grid"><div class="dist">@for (var n = 5; n >= 1; n--)
+                {
+                    var cnt = revs.Count(v => v.Rating == n);
+                    <div><span>@C.Nf(n)</span>@U.Icon("star", "vf")<span class="bar"><i style="width:@(cnt * 100 / revs.Count)%"></i></span><span>@C.Nf(cnt)</span></div>
+                }</div>
+                <div>@foreach (var v in revs.Take(Model.All ? 99 : 4))
+                {
+                    var w = d.User(v.ReviewerID);
+                    <div class="rv"><div class="rv-top">@U.Avatar(w, 40)<div class="grow"><b>@C.Name(w)</b><div class="muted small">@C.F(v.CreatedAt, "MMMM yyyy")</div></div>@U.RvStars(v.Rating)</div><p>@C.ReviewText(v)</p></div>
+                }
+                @if (revs.Count > 4 && !Model.All) { <a class="btn" href="/teacher/@u.UserID?o=@Model.Offer?.UserSkillID&all=true">@C.T("show_all_reviews", ("n", revs.Count))</a> }</div></div>
+            }
+            else { <p class="muted">@C.T("no_notif")</p> }</section>
+    </div>
+    <aside class="book">
+        @if (Model.Mine)
+        {
+            <div class="bcard"><p class="muted">@C.T("own_profile")</p><a class="btn filled block" style="margin-top:16px" href="/teaching">@C.T("manage_skills")</a></div>
+        }
+        else if (Model.Offer is { } o)
+        {
+            var sk = K.Skill(o.SkillID); var c = K.Cat(sk.Cat); var cur = Model.Days[Model.Selected]; var pick = Model.Pick; var shortBy = o.RequiredCredits - me.CreditBalance;
+            <div class="bcard">
+                @if (U.Has($"covers/{sk.Slug}.png")) { <div class="b-cover"><img class="photo" src="/assets/covers/@(sk.Slug).png" alt="" /></div> }
+                <div class="b-top"><div>@U.Credit(o.RequiredCredits) <span class="muted">@C.T("per_session")</span></div>@U.Stars(r.Avg, r.N)</div>
+                <div class="b-skill"><span class="cic sm" style="--h:@c.H">@U.Icon(c.Icon)</span><div><b>@C.L(sk)</b><div class="muted small">@C.T("lv_" + o.ProficiencyLevel) · @C.Name(u)</div></div></div>
+                <div class="b-lbl">@C.T("choose_date")<span class="muted small">@C.Fd(cur.Date, "MMMM yyyy")</span></div>
+                <div class="dstrip">@for (var i = 0; i < Model.Days.Count; i++)
+                {
+                    var x = Model.Days[i];
+                    <a class="dpill @(i == Model.Selected ? "on" : "")" href="@Model.Url(i)" aria-disabled="@(x.Slots.Count == 0 ? "true" : "false")" aria-pressed="@(i == Model.Selected ? "true" : "false")" aria-label="@C.Fd(x.Date, "dddd, MMMM d", "dddd d MMMM")">
+                        <span>@C.Fd(x.Date, "ddd")</span><b>@C.Fd(x.Date, "%d")</b><i>@C.Fd(x.Date, "MMM")</i></a>
+                }</div>
+                <div class="b-lbl">@C.T("choose_time")<span class="muted small">@C.TzLabel</span></div>
+                <div class="tgrid">@if (cur.Slots.Count > 0)
+                {
+                    foreach (var s in cur.Slots)
+                    {
+                        <a class="tchip @(pick?.Key == s.Key ? "on" : "")" href="@Model.Url(slot: s.Key)" aria-disabled="@(s.Busy ? "true" : "false")" aria-pressed="@(pick?.Key == s.Key ? "true" : "false")">@C.Tm(s.Start) – @C.Tm(s.End)@if (s.Busy) { <small>@C.T(s.Mine ? "requested" : "booked")</small> }</a>
+                    }
+                }
+                else { <span class="muted small">@C.T("no_slots")</span> }</div>
+                <div class="b-sum"><div><span>@C.T("duration")</span><span>@C.Pl(pick is null ? 2 : (pick.End - pick.Start).TotalHours, "hours")</span></div><div><span>@C.T("price")</span>@U.Credit(o.RequiredCredits)</div>
+                    <div class="tot"><span>@C.T("balance_after")</span>@U.Credit(me.CreditBalance - o.RequiredCredits)</div></div>
+                @if (shortBy > 0) { <div class="warnbox">@C.T("not_enough", ("n", C.Pl(shortBy, "credits")))</div> }
+                <form method="post" asp-page-handler="Request" asp-route-id="@u.UserID">
+                    <input type="hidden" name="offer" value="@o.UserSkillID" /><input type="hidden" name="slot" value="@pick?.SlotId" /><input type="hidden" name="start" value="@pick?.Start.Ticks" /><input type="hidden" name="day" value="@Model.Selected" />
+                    <button class="btn filled lg block" disabled="@(pick is null || shortBy > 0)">@(pick is not null ? C.T("request_btn") : C.T("pick_time_first"))</button></form>
+                <p class="b-note">@U.Icon("shield")@C.T("not_charged")</p>
+            </div>
+        }
+    </aside></div>
+</div>
+@if (Model.Sent is int sid && d.Request(sid) is { } q)
+{
+    var t = d.User(q.ReceiverID);
+    <a class="scrim" href="/teacher/@u.UserID?o=@q.UserSkillID" aria-label="@C.T("close")"></a>
+    <div class="dialog" role="dialog" aria-modal="true"><div class="center">
+        <div class="okbig">@U.Icon("check")</div><h2>@C.T("sent_t")</h2><p class="muted">@C.T("sent_d", ("name", C.First(t)))</p>
+        <div class="sumbox">@U.DBox(q.SelectedStartDateTime)<div class="grow"><b>@C.L(K.Skill(d.Offer(q.UserSkillID)!.SkillID))</b><div class="muted small">@C.T("with") @C.Name(t)</div><div class="muted small">@C.Tm(q.SelectedStartDateTime) – @C.Tm(q.SelectedEndDateTime)</div></div>@U.Credit(q.Credits)</div>
+        <div class="d-act"><a class="btn text" href="/teacher/@u.UserID?o=@q.UserSkillID">@C.T("done")</a><a class="btn filled" href="/learning?tab=requests">@C.T("go_learning")</a></div>
+    </div></div>
+}

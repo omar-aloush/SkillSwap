@@ -1,0 +1,110 @@
+@page "/reports"
+@model ReportsModel
+@using Microsoft.AspNetCore.Html
+@{
+    ViewData["Title"] = C.T("nav_reports");
+    const string Blue = "var(--brand)", Gold = "var(--gold)";
+    HtmlString S(string s) => new(Ui.Encoder.Encode(s));
+    IHtmlContent Rating(decimal? v) => v is decimal x ? U.Stars((double)x) : new HtmlString("<span class=\"muted\">–</span>");
+}
+<div class="wrap page report">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_reports")</h1><p class="muted">@C.T("reports_sub") @C.T("generated", ("date", C.F(C.Now, "MMM d, yyyy, h:mm tt", "d MMMM yyyy، h:mm tt")))</p></div>
+        <button class="btn noprint" data-print>@U.Icon("print")@C.T("print")</button></div>
+    @if (C.IsAdmin)
+    {
+        <div class="tabs noprint" role="tablist" style="margin-top:20px">
+            <a role="tab" aria-selected="@(!Model.Platform ? "true" : "false")" class="@(!Model.Platform ? "on" : "")" href="/reports">@C.T("tab_mine")</a>
+            <a role="tab" aria-selected="@(Model.Platform ? "true" : "false")" class="@(Model.Platform ? "on" : "")" href="/reports?tab=platform">@C.T("tab_platform")</a></div>
+    }
+    <h2 class="print-only" style="margin-top:16px">@C.T(Model.Platform ? "tab_platform" : "tab_mine")</h2>
+
+    @if (Model.Mine is { } r)
+    {
+        var x = r.Summary; var answered = x.Accepted + x.Declined;
+        <div class="kpis k4">
+            <div class="kpi"><div class="l">@C.T("r_learned")</div><b>@C.Nf(x.Learned)</b><div class="muted small" style="margin-top:4px">@C.Pl((double)x.HoursLearned, "hours")</div></div>
+            <div class="kpi"><div class="l">@C.T("r_taught")</div><b>@C.Nf(x.Taught)</b><div class="muted small" style="margin-top:4px">@C.Pl((double)x.HoursTaught, "hours")</div></div>
+            <div class="kpi"><div class="l">@C.T("r_net")</div><b><span class="pos">+@C.Nf(x.Earned)</span><span class="muted" style="font-weight:400">/</span><bdi>−@C.Nf(x.Spent)</bdi></b></div>
+            <div class="kpi"><div class="l">@C.T("r_rating")</div><b>@(x.AvgRating is decimal a ? C.Nf((double)a) : "–")</b><div class="muted small" style="margin-top:4px">@C.Pl(x.Reviews, "reviews")</div></div>
+        </div>
+        <div class="rgrid">
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_sessions_month")</h2><span class="muted small">@C.T("r_6m")</span></div></div>
+                @await Html.PartialAsync("_Bars", new BarChart([new(C.T("r_s_learned"), Blue), new(C.T("r_s_taught"), Gold)], r.Months.Select(m => new BarRow(m.Month, [m.Learned, m.Taught])).ToList()))</div>
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_credits_month")</h2><span class="muted small">@C.T("r_6m")</span></div></div>
+                @await Html.PartialAsync("_Bars", new BarChart([new(C.T("r_s_earned"), "var(--ok)"), new(C.T("r_s_spent"), Gold)], r.Months.Select(m => new BarRow(m.Month, [m.Earned, m.Spent])).ToList()))</div>
+        </div>
+        <div class="rgrid">
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_requests")</h2></div></div>
+                @await Html.PartialAsync("_HBars", new HBarList([new(S(C.T("r_received")), x.Received), new(S(C.T("st_Accepted")), x.Accepted), new(S(C.T("st_Declined")), x.Declined), new(S(C.T("r_upcoming")), x.Upcoming)]))
+                <div class="pad" style="padding-top:0"><span class="muted">@C.T("r_accept_rate"): </span><b>@(answered > 0 ? C.Nf(Math.Round(1000.0 * x.Accepted / answered) / 10) + "%" : "–")</b></div></div>
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_dist")</h2></div></div>
+                @if (r.Ratings.Count > 0) { @await Html.PartialAsync("_HBars", new HBarList(Enumerable.Range(1, 5).Reverse().Select(n => new HBar(S(new string('★', n)), r.Ratings.FirstOrDefault(g => g.Rating == n)?.Total ?? 0)).ToList(), Gold)) }
+                else { <div class="pad muted">@C.T("r_none")</div> }</div>
+        </div>
+        <div class="rgrid">
+            @foreach (var (title, rows, withRating) in new[] { (C.T("r_teach_tbl"), r.Teaching, true), (C.T("r_learn_tbl"), r.Learning, false) })
+            {
+                <div class="panel"><div class="panel-h"><div><h2>@title</h2></div></div>
+                    @if (rows.Count == 0) { <div class="pad muted">@C.T("r_none")</div> }
+                    else
+                    {
+                        <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("col_skill")</th><th class="end">@C.T("col_sessions")</th><th class="end">@C.T("col_credits")</th>@if (withRating) { <th class="end">@C.T("col_rating")</th> }</tr></thead>
+                            <tbody>@foreach (var s in rows) { <tr><td>@C.L(K.Skill(s.SkillID))</td><td class="end">@C.Nf(s.Sessions)</td><td class="end">@U.Credit(s.Credits)</td>@if (withRating) { <td class="end">@Rating(s.AvgRating)</td> }</tr> }</tbody></table></div>
+                    }</div>
+            }
+        </div>
+    }
+
+    @if (Model.All is { } p)
+    {
+        var x = p.Summary; var d = C.D;
+        <div class="kpis k4">
+            <div class="kpi"><div class="l">@C.T("members")</div><b>@C.Nf(x.Members)</b><div class="muted small" style="margin-top:4px">@C.T("r_admins", ("n", x.Admins))</div></div>
+            <div class="kpi"><div class="l">@C.T("r_active")</div><b>@C.Nf(x.Active)</b><div class="muted small" style="margin-top:4px">@C.T("r_active_d")</div></div>
+            <div class="kpi"><div class="l">@C.T("r_requests_all")</div><b>@C.Nf(x.Requests)</b>@if (x.AcceptRate is decimal ar) { <div class="muted small" style="margin-top:4px">@C.T("r_accept_rate"): @C.Nf((double)ar)%</div> }</div>
+            <div class="kpi"><div class="l">@C.T("r_completed")</div><b>@C.Nf(x.Completed)</b></div>
+            <div class="kpi"><div class="l">@C.T("r_transferred")</div><b>@U.Coin()@C.Nf(x.Transferred)</b></div>
+            <div class="kpi"><div class="l">@C.T("in_circ")</div><b>@U.Coin()@C.Nf(x.Circulation)</b></div>
+            <div class="kpi"><div class="l">@C.T("r_avg_all")</div><b>@(x.AvgRating is decimal a2 ? C.Nf((double)a2) : "–")</b><div class="muted small" style="margin-top:4px">@C.Pl(x.Reviews, "reviews")</div></div>
+            <div class="kpi"><div class="l">@C.T("pending_all")</div><b>@C.Nf(p.Statuses.FirstOrDefault(s => s.Status == "Pending")?.Total ?? 0)</b></div>
+        </div>
+        <div class="rgrid one"><div class="panel"><div class="panel-h"><div><h2>@C.T("r_activity")</h2><span class="muted small">@C.T("r_12m")</span></div></div>
+            @await Html.PartialAsync("_Bars", new BarChart([new(C.T("col_requests"), Blue), new(C.T("col_completed"), Gold)], p.Months.Select(m => new BarRow(m.Month, [m.Requests, m.Completed])).ToList()))</div></div>
+        <div class="rgrid">
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_monthly")</h2><span class="muted small">@C.T("r_12m")</span></div></div>
+                <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("col_month")</th><th class="end">@C.T("col_joined")</th><th class="end">@C.T("col_requests")</th><th class="end">@C.T("col_completed")</th><th class="end">@C.T("r_transferred")</th></tr></thead>
+                    <tbody>@foreach (var m in p.Months.Reverse()) { <tr><td>@C.Fd(DateOnly.ParseExact(m.Month + "-01", "yyyy-MM-dd"), "MMMM yyyy")</td><td class="end">@C.Nf(m.Joined)</td><td class="end">@C.Nf(m.Requests)</td><td class="end">@C.Nf(m.Completed)</td><td class="end">@U.Credit(m.Credits)</td></tr> }</tbody></table></div></div>
+            <div>
+                <div class="panel"><div class="panel-h"><div><h2>@C.T("r_status")</h2></div></div>@await Html.PartialAsync("_HBars", new HBarList(p.Statuses.Select(s => new HBar(U.Status(s.Status), s.Total)).ToList()))</div>
+                <div class="panel"><div class="panel-h"><div><h2>@C.T("r_flow")</h2></div></div>
+                    <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("type")</th><th class="end">@C.T("col_rows")</th><th class="end">@C.T("col_credits")</th></tr></thead>
+                        <tbody>@foreach (var f in p.Flow) { <tr><td>@C.T("tx_" + f.TransactionType)</td><td class="end">@C.Nf(f.Rows)</td><td class="end">@U.Credit(f.Credits)</td></tr> }</tbody></table></div></div>
+            </div>
+        </div>
+        <div class="rgrid one"><div class="panel"><div class="panel-h"><div><h2>@C.T("r_cats")</h2></div></div>
+            <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("col_cat")</th><th class="end">@C.T("col_teachers")</th><th class="end">@C.T("col_offers")</th><th class="end">@C.T("col_price")</th><th>@C.T("col_sessions")</th><th class="end">@C.T("col_credits")</th><th class="end">@C.T("col_rating")</th></tr></thead>
+                <tbody>@{ var maxS = Math.Max(1, p.Categories.Max(c => c.Sessions)); }@foreach (var c in p.Categories)
+                {
+                    <tr><td>@C.L(K.Cat(c.CategoryID))</td><td class="end">@C.Nf(c.Teachers)</td><td class="end">@C.Nf(c.Offers)</td><td class="end">@(c.AvgPrice is decimal ap ? C.Nf((double)ap) : "–")</td>
+                        <td><span class="cellbar"><span class="hbar"><span style="width:@(c.Sessions * 100 / maxS)%"></span></span><b>@C.Nf(c.Sessions)</b></span></td><td class="end">@U.Credit(c.Credits)</td><td class="end">@Rating(c.AvgRating)</td></tr>
+                }</tbody></table></div></div></div>
+        <div class="rgrid">
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_top_skills")</h2></div></div>
+                <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("col_skill")</th><th class="end">@C.T("col_sessions")</th><th class="end">@C.T("col_teachers")</th><th class="end">@C.T("col_wanted")</th><th class="end">@C.T("col_rating")</th></tr></thead>
+                    <tbody>@foreach (var s in p.Skills) { var sk = K.Skill(s.SkillID); <tr><td>@C.L(sk)<div class="muted small">@C.L(K.Cat(sk.Cat))</div></td><td class="end">@C.Nf(s.Sessions)</td><td class="end">@C.Nf(s.Teachers)</td><td class="end">@C.Nf(s.Wanted)</td><td class="end">@Rating(s.AvgRating)</td></tr> }</tbody></table></div></div>
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_top_teachers")</h2></div></div>
+                <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("col_teacher")</th><th class="end">@C.T("col_sessions")</th><th class="end">@C.T("r_s_earned")</th><th class="end">@C.T("col_rating")</th></tr></thead>
+                    <tbody>@foreach (var t in p.Teachers) { var u = d.User(t.UserID); <tr><td><span class="who">@U.Avatar(u, 28)@C.Name(u)</span></td><td class="end">@C.Nf(t.Sessions)</td><td class="end">@U.Credit(t.Credits)</td><td class="end">@Rating(t.AvgRating)</td></tr> }</tbody></table></div></div>
+        </div>
+        <div class="rgrid">
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_countries")</h2></div></div>@await Html.PartialAsync("_HBars", new HBarList(p.Countries.Select(c => new HBar(S(C.Country(c.Country)), c.Members)).ToList()))</div>
+            <div class="panel"><div class="panel-h"><div><h2>@C.T("r_gaps")</h2><span class="muted small">@C.T("r_gaps_d")</span></div></div>
+                @if (p.Gaps.Count == 0) { <div class="pad muted">@C.T("r_none")</div> }
+                else
+                {
+                    <div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("col_skill")</th><th class="end">@C.T("col_wanted")</th><th class="end">@C.T("col_teachers")</th><th class="end">@C.T("col_gap")</th></tr></thead>
+                        <tbody>@foreach (var g in p.Gaps) { <tr><td>@C.L(K.Skill(g.SkillID))</td><td class="end">@C.Nf(g.Wanted)</td><td class="end">@C.Nf(g.Teachers)</td><td class="end neg">@C.Nf(g.Wanted - g.Teachers)</td></tr> }</tbody></table></div>
+                }</div>
+        </div>
+    }
+</div>

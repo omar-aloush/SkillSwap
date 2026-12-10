@@ -1,0 +1,6 @@
+@model HBarList
+@{ var max = Math.Max(1, Model.Items.Select(x => x.Value).DefaultIfEmpty(0).Max()); }
+<div class="hlist">@foreach (var x in Model.Items)
+{
+    <div class="hrow"><span class="hl-l">@x.Label</span><span class="hbar"><span style="width:@((x.Value * 100.0 / max).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%;--c:@Model.Color"></span></span><b class="hl-v">@C.Nf(x.Value)</b></div>
+}</div>

@@ -5,8 +5,6 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8503E530-FAB2-492E-A4C0-9BD2B78807BC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillSwap.Api", "src\SkillSwap.Api\SkillSwap.Api.csproj", "{097ADD9F-2C3E-43C2-B52F-8814E9340CDA}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillSwap.Data", "src\SkillSwap.Data\SkillSwap.Data.csproj", "{F54BA6F0-9FEE-48C2-A298-1152E68D183F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillSwap.Domain", "src\SkillSwap.Domain\SkillSwap.Domain.csproj", "{909FED2B-06FE-4C9D-96A5-F386695EF17D}"
@@ -17,6 +15,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CD633066
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillSwap.Tests", "tests\SkillSwap.Tests\SkillSwap.Tests.csproj", "{32EC694A-BCEC-450C-AD7A-02E674609C9D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillSwap.Web", "src\SkillSwap.Web\SkillSwap.Web.csproj", "{340E5379-CA12-4AC3-9A28-E65B70AFECC2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,10 +26,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{097ADD9F-2C3E-43C2-B52F-8814E9340CDA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{097ADD9F-2C3E-43C2-B52F-8814E9340CDA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{097ADD9F-2C3E-43C2-B52F-8814E9340CDA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{097ADD9F-2C3E-43C2-B52F-8814E9340CDA}.Release|Any CPU.Build.0 = Release|Any CPU
 		{F54BA6F0-9FEE-48C2-A298-1152E68D183F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F54BA6F0-9FEE-48C2-A298-1152E68D183F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F54BA6F0-9FEE-48C2-A298-1152E68D183F}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -46,12 +42,16 @@ Global
 		{32EC694A-BCEC-450C-AD7A-02E674609C9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{32EC694A-BCEC-450C-AD7A-02E674609C9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{32EC694A-BCEC-450C-AD7A-02E674609C9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{340E5379-CA12-4AC3-9A28-E65B70AFECC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{340E5379-CA12-4AC3-9A28-E65B70AFECC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{340E5379-CA12-4AC3-9A28-E65B70AFECC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{340E5379-CA12-4AC3-9A28-E65B70AFECC2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{097ADD9F-2C3E-43C2-B52F-8814E9340CDA} = {8503E530-FAB2-492E-A4C0-9BD2B78807BC}
 		{F54BA6F0-9FEE-48C2-A298-1152E68D183F} = {8503E530-FAB2-492E-A4C0-9BD2B78807BC}
 		{909FED2B-06FE-4C9D-96A5-F386695EF17D} = {8503E530-FAB2-492E-A4C0-9BD2B78807BC}
 		{C4BE50BF-8B34-4F08-BA4B-1DCBE1905706} = {8503E530-FAB2-492E-A4C0-9BD2B78807BC}
 		{32EC694A-BCEC-450C-AD7A-02E674609C9D} = {CD633066-0FAB-4AF5-9807-6DDE5CE51784}
+		{340E5379-CA12-4AC3-9A28-E65B70AFECC2} = {8503E530-FAB2-492E-A4C0-9BD2B78807BC}
 	EndGlobalSection
 EndGlobal

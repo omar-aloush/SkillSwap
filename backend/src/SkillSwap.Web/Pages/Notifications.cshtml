@@ -1,0 +1,16 @@
+@page "/notifications"
+@model NotificationsModel
+@{ ViewData["Title"] = C.T("nav_notifs"); var list = C.D.Notifications; }
+<div class="wrap page">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_notifs")</h1></div>
+        @if (list.Any(n => !n.IsRead)) { <form method="post" asp-antiforgery="true" action="/act/readall"><input type="hidden" name="r" value="/notifications" /><button class="btn">@U.Icon("check")@C.T("mark_all")</button></form> }</div>
+    <div class="panel" style="margin-top:24px">
+        @if (!list.Any()) { <div class="pad muted">@C.T("no_notif")</div> }
+        @foreach (var n in list)
+        {
+            <form method="post" asp-antiforgery="true" action="/act/read"><input type="hidden" name="id" value="@n.NotificationID" /><input type="hidden" name="r" value="@C.NotifLink(n)" />
+                <button class="row mi" style="border-radius:0">@if (n.IsRead) { @U.Icon(C.NotifIcon(n)) } else { <span class="ud"></span> }
+                    <span class="grow" style="text-align:start"><span style="display:block;font-weight:@(n.IsRead ? 400 : 600)">@C.NotifText(n)</span><span class="muted small">@C.Ago(n.CreatedAt)</span></span></button></form>
+        }
+    </div>
+</div>

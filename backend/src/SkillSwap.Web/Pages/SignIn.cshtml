@@ -1,0 +1,50 @@
+@page "/signin"
+@model SignInModel
+@{
+    ViewData["Title"] = C.T("signin");
+    var up = Model.Mode == "up";
+    var other = C.Ar ? "en" : "ar";
+}
+<div class="auth">
+    <div class="auth-art hero">
+        <div class="auth-top"><span class="brand">@U.Brand()</span><a class="lang" href="/prefs/lang/@other?r=@Uri.EscapeDataString(U.Here)">@U.Icon("globe")<span>@(C.Ar ? "English" : "العربية")</span></a></div>
+        <h1>@C.T("hero_t1") <span class="hl">@C.T("hero_t2")</span></h1><p class="lead">@C.T("tagline")</p>
+        <div class="auth-img">@if (U.Has("hero-3d.png")) { <img src="/assets/hero-3d.png" alt="" draggable="false" /> } else { @U.Orb(260) @U.Coin3D(90) }</div>
+    </div>
+    <div class="auth-form"><div class="auth-card">
+        <h2>@(up ? C.T("register") : C.T("auth_t"))</h2><p class="muted" style="margin-bottom:8px">@(up ? C.T("join_bonus") : C.T("auth_d"))</p>
+        @if (!up)
+        {
+            <form method="post" asp-page-handler="SignIn" novalidate>
+                <div class="field"><label for="le">@C.T("email")</label><input id="le" name="Email" class="inp @Model.Bad("login")" type="email" autocomplete="email" value="@Model.Email" /></div>
+                <div class="field"><label for="lp">@C.T("password")</label><input id="lp" name="Password" class="inp @Model.Bad("login")" type="password" autocomplete="current-password" />
+                    @if (Model.Err("login") is { } e) { <div class="err" role="alert">@e</div> }</div>
+                <button class="btn filled lg block" style="margin-top:20px">@C.T("signin")</button>
+                <div class="msep" style="margin:24px 0 12px"></div><div class="eyebrow">@C.T("demo_accounts")</div><p class="muted small" style="margin:4px 0 10px">@C.T("demo_fill")</p>
+                <div class="demo">@foreach (var s in Model.Demo)
+                {
+                    var u = new UserRow(K.SeedUsers.ToList().IndexOf(s) + 1, s.En.Split(' ')[0], s.En.Split(' ')[1], s.Email, s.Role, null, null, null, 0);
+                    <a class="orow" href="/signin?email=@Uri.EscapeDataString(s.Email)">@U.Avatar(u, 36)<span class="ot"><b>@(C.Ar ? s.Ar : s.En)</b><span class="muted small">@(s.Role == "Admin" ? s.Role : C.L(K.Countries[s.C]))</span></span></a>
+                }</div>
+            </form>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="Register" novalidate>
+                <div class="frow">
+                    <div class="field"><label for="rf">@C.T("first_name")</label><input id="rf" name="R.First" class="inp @Model.Bad("first")" autocomplete="given-name" value="@Model.R.First" />@if (Model.Err("first") is { } e1) { <div class="err" role="alert">@e1</div> }</div>
+                    <div class="field"><label for="rl">@C.T("last_name")</label><input id="rl" name="R.Last" class="inp @Model.Bad("last")" autocomplete="family-name" value="@Model.R.Last" />@if (Model.Err("last") is { } e2) { <div class="err" role="alert">@e2</div> }</div>
+                </div>
+                <div class="field"><label for="re">@C.T("email")</label><input id="re" name="R.Email" class="inp @Model.Bad("email")" type="email" autocomplete="email" value="@Model.R.Email" />@if (Model.Err("email") is { } e3) { <div class="err" role="alert">@e3</div> }</div>
+                <div class="field"><label for="rp">@C.T("password")</label><input id="rp" name="R.Password" class="inp @Model.Bad("password")" type="password" autocomplete="new-password" />@if (Model.Err("password") is { } e4) { <div class="err" role="alert">@e4</div> }</div>
+                <div class="frow">
+                    <div class="field"><label for="rc">@C.T("country")</label><select id="rc" name="R.Country" class="inp">@for (var i = 0; i < K.Countries.Count; i++) { <option value="@i" selected="@(Model.R.Country == i)">@C.L(K.Countries[i])</option> }</select></div>
+                    <div class="field"><label for="rt">@C.T("timezone")</label><select id="rt" name="R.Tz" class="inp">@foreach (var z in K.TimeZones) { <option selected="@(Model.R.Tz == z)">@z</option> }</select></div>
+                </div>
+                <div class="field"><label for="rb">@C.T("bio") (200)</label><input id="rb" name="R.Bio" class="inp @Model.Bad("bio")" maxlength="200" value="@Model.R.Bio" />@if (Model.Err("bio") is { } e5) { <div class="err" role="alert">@e5</div> }</div>
+                <button class="btn filled lg block" style="margin-top:20px">@C.T("join_bonus")</button>
+            </form>
+        }
+        <p class="muted center" style="margin-top:20px">@(up ? C.T("have_account") : C.T("no_account")) <a class="btn text sm" href="/signin@(up ? "" : "?mode=up")">@(up ? C.T("signin") : C.T("register"))</a></p>
+    </div></div>
+</div>

@@ -1,0 +1,983 @@
+{
+ "cats": [
+  {
+   "id": 1,
+   "en": "Programming",
+   "ar": "البرمجة",
+   "icon": "code",
+   "h": 220,
+   "slug": "programming"
+  },
+  {
+   "id": 2,
+   "en": "Design",
+   "ar": "التصميم",
+   "icon": "palette",
+   "h": 330,
+   "slug": "design"
+  },
+  {
+   "id": 3,
+   "en": "Languages",
+   "ar": "اللغات",
+   "icon": "translate",
+   "h": 150,
+   "slug": "languages"
+  },
+  {
+   "id": 4,
+   "en": "Music",
+   "ar": "الموسيقى",
+   "icon": "music",
+   "h": 265,
+   "slug": "music"
+  },
+  {
+   "id": 5,
+   "en": "Business",
+   "ar": "الأعمال",
+   "icon": "business",
+   "h": 195,
+   "slug": "business"
+  },
+  {
+   "id": 6,
+   "en": "Cooking",
+   "ar": "الطبخ",
+   "icon": "food",
+   "h": 25,
+   "slug": "cooking"
+  },
+  {
+   "id": 7,
+   "en": "Fitness",
+   "ar": "اللياقة",
+   "icon": "fitness",
+   "h": 5,
+   "slug": "fitness"
+  },
+  {
+   "id": 8,
+   "en": "Photography",
+   "ar": "التصوير",
+   "icon": "camera",
+   "h": 45,
+   "slug": "photography"
+  }
+ ],
+ "skills": [
+  {
+   "id": 1,
+   "en": "React",
+   "ar": "تطوير الواجهات بـ React",
+   "cat": 1,
+   "descEn": "Build modern web interfaces with components and hooks.",
+   "descAr": "ابنِ واجهات ويب حديثة باستخدام المكوّنات والخطافات.",
+   "slug": "react"
+  },
+  {
+   "id": 2,
+   "en": "Python",
+   "ar": "بايثون",
+   "cat": 1,
+   "descEn": "Automation, scripting and data analysis from scratch.",
+   "descAr": "الأتمتة وكتابة السكربتات وتحليل البيانات من الصفر.",
+   "slug": "python"
+  },
+  {
+   "id": 3,
+   "en": "SQL and databases",
+   "ar": "قواعد البيانات وSQL",
+   "cat": 1,
+   "descEn": "Schema design, joins and query optimisation.",
+   "descAr": "تصميم الجداول والربط وتحسين الاستعلامات.",
+   "slug": "sql-and-databases"
+  },
+  {
+   "id": 4,
+   "en": "Machine learning",
+   "ar": "تعلّم الآلة",
+   "cat": 1,
+   "descEn": "Train, evaluate and ship your first models.",
+   "descAr": "درّب نماذجك الأولى وقيّمها وانشرها.",
+   "slug": "machine-learning"
+  },
+  {
+   "id": 5,
+   "en": "UI design",
+   "ar": "تصميم واجهات المستخدم",
+   "cat": 2,
+   "descEn": "Layout, hierarchy and interface patterns that work.",
+   "descAr": "التخطيط والتسلسل البصري وأنماط الواجهات الفعّالة.",
+   "slug": "ui-design"
+  },
+  {
+   "id": 6,
+   "en": "Figma",
+   "ar": "فيغما",
+   "cat": 2,
+   "descEn": "Prototyping, auto layout and shared libraries.",
+   "descAr": "النماذج الأولية والتخطيط التلقائي والمكتبات المشتركة.",
+   "slug": "figma"
+  },
+  {
+   "id": 7,
+   "en": "Logo design",
+   "ar": "تصميم الشعارات",
+   "cat": 2,
+   "descEn": "Brand marks, type pairing and identity basics.",
+   "descAr": "الشعارات واختيار الخطوط وأساسيات الهوية.",
+   "slug": "logo-design"
+  },
+  {
+   "id": 8,
+   "en": "Motion graphics",
+   "ar": "الموشن جرافيك",
+   "cat": 2,
+   "descEn": "Animate product interfaces and social content.",
+   "descAr": "حرّك واجهات المنتجات ومحتوى التواصل الاجتماعي.",
+   "slug": "motion-graphics"
+  },
+  {
+   "id": 9,
+   "en": "Arabic",
+   "ar": "اللغة العربية",
+   "cat": 3,
+   "descEn": "Modern Standard Arabic and Levantine dialect.",
+   "descAr": "العربية الفصحى واللهجة الشامية.",
+   "slug": "arabic"
+  },
+  {
+   "id": 10,
+   "en": "English conversation",
+   "ar": "المحادثة بالإنجليزية",
+   "cat": 3,
+   "descEn": "Fluency, pronunciation and confidence.",
+   "descAr": "الطلاقة والنطق والثقة بالنفس.",
+   "slug": "english-conversation"
+  },
+  {
+   "id": 11,
+   "en": "Spanish",
+   "ar": "الإسبانية",
+   "cat": 3,
+   "descEn": "Beginner to intermediate, with real conversations.",
+   "descAr": "من المبتدئ إلى المتوسط بمحادثات حقيقية.",
+   "slug": "spanish"
+  },
+  {
+   "id": 12,
+   "en": "German",
+   "ar": "الألمانية",
+   "cat": 3,
+   "descEn": "A1 to B2 grammar and speaking practice.",
+   "descAr": "القواعد والمحادثة من A1 إلى B2.",
+   "slug": "german"
+  },
+  {
+   "id": 13,
+   "en": "Guitar",
+   "ar": "الغيتار",
+   "cat": 4,
+   "descEn": "Chords, rhythm and your first songs.",
+   "descAr": "الأوتار والإيقاع وأغانيك الأولى.",
+   "slug": "guitar"
+  },
+  {
+   "id": 14,
+   "en": "Piano",
+   "ar": "البيانو",
+   "cat": 4,
+   "descEn": "Technique, theory and sight reading.",
+   "descAr": "التقنية والنظرية والقراءة الفورية.",
+   "slug": "piano"
+  },
+  {
+   "id": 15,
+   "en": "Oud",
+   "ar": "العود",
+   "cat": 4,
+   "descEn": "Maqamat and the traditional Arabic repertoire.",
+   "descAr": "المقامات والمقطوعات العربية التقليدية.",
+   "slug": "oud"
+  },
+  {
+   "id": 16,
+   "en": "Music production",
+   "ar": "الإنتاج الموسيقي",
+   "cat": 4,
+   "descEn": "Arranging, mixing and mastering in a DAW.",
+   "descAr": "التوزيع والمكساج والماسترينغ في برامج الإنتاج.",
+   "slug": "music-production"
+  },
+  {
+   "id": 17,
+   "en": "Public speaking",
+   "ar": "الخطابة والإلقاء",
+   "cat": 5,
+   "descEn": "Structure, delivery and stage presence.",
+   "descAr": "بناء الخطاب والإلقاء والحضور على المسرح.",
+   "slug": "public-speaking"
+  },
+  {
+   "id": 18,
+   "en": "Marketing",
+   "ar": "التسويق",
+   "cat": 5,
+   "descEn": "Positioning, content and growth campaigns.",
+   "descAr": "التموضع والمحتوى وحملات النمو.",
+   "slug": "marketing"
+  },
+  {
+   "id": 19,
+   "en": "Excel and finance",
+   "ar": "إكسل والتحليل المالي",
+   "cat": 5,
+   "descEn": "Financial models, dashboards and budgeting.",
+   "descAr": "النماذج المالية ولوحات المعلومات والميزانيات.",
+   "slug": "excel-and-finance"
+  },
+  {
+   "id": 20,
+   "en": "Startup pitching",
+   "ar": "عرض المشاريع الناشئة",
+   "cat": 5,
+   "descEn": "Decks and storytelling that win investors.",
+   "descAr": "عروض تقديمية وقصص تقنع المستثمرين.",
+   "slug": "startup-pitching"
+  },
+  {
+   "id": 21,
+   "en": "Baking",
+   "ar": "المخبوزات",
+   "cat": 6,
+   "descEn": "Breads, pastries and classic desserts.",
+   "descAr": "الخبز والمعجنات والحلويات الكلاسيكية.",
+   "slug": "baking"
+  },
+  {
+   "id": 22,
+   "en": "Middle Eastern cuisine",
+   "ar": "المطبخ الشرقي",
+   "cat": 6,
+   "descEn": "Home-style classics from scratch.",
+   "descAr": "أطباق البيت الكلاسيكية من الصفر.",
+   "slug": "middle-eastern-cuisine"
+  },
+  {
+   "id": 23,
+   "en": "Yoga",
+   "ar": "اليوغا",
+   "cat": 7,
+   "descEn": "Mobility, breathing and a daily flow.",
+   "descAr": "المرونة والتنفس والتمارين اليومية.",
+   "slug": "yoga"
+  },
+  {
+   "id": 24,
+   "en": "Strength training",
+   "ar": "تمارين القوة",
+   "cat": 7,
+   "descEn": "Programming, form and progressive overload.",
+   "descAr": "تصميم البرامج والأداء الصحيح والتدرّج في الأحمال.",
+   "slug": "strength-training"
+  },
+  {
+   "id": 25,
+   "en": "Portrait photography",
+   "ar": "تصوير البورتريه",
+   "cat": 8,
+   "descEn": "Light, posing and directing people.",
+   "descAr": "الإضاءة ووضعيات التصوير وتوجيه الأشخاص.",
+   "slug": "portrait-photography"
+  },
+  {
+   "id": 26,
+   "en": "Lightroom editing",
+   "ar": "التعديل بـ Lightroom",
+   "cat": 8,
+   "descEn": "Colour grading and a fast editing workflow.",
+   "descAr": "تدرّج الألوان وسير عمل سريع للتعديل.",
+   "slug": "lightroom-editing"
+  },
+  {
+   "id": 27,
+   "en": "Node.js",
+   "ar": "Node.js",
+   "cat": 1,
+   "descEn": "APIs, servers and real-time apps in JavaScript.",
+   "descAr": "الواجهات البرمجية والخوادم والتطبيقات الفورية بلغة JavaScript.",
+   "slug": "nodejs"
+  },
+  {
+   "id": 28,
+   "en": "Cybersecurity",
+   "ar": "الأمن السيبراني",
+   "cat": 1,
+   "descEn": "Defensive basics, threat modelling and safe habits.",
+   "descAr": "أساسيات الحماية ونمذجة التهديدات والعادات الآمنة.",
+   "slug": "cybersecurity"
+  },
+  {
+   "id": 29,
+   "en": "Illustration",
+   "ar": "الرسم الرقمي",
+   "cat": 2,
+   "descEn": "Digital drawing, colour and character design.",
+   "descAr": "الرسم الرقمي والألوان وتصميم الشخصيات.",
+   "slug": "illustration"
+  },
+  {
+   "id": 30,
+   "en": "Arabic calligraphy",
+   "ar": "الخط العربي",
+   "cat": 2,
+   "descEn": "Naskh and Thuluth with a reed pen.",
+   "descAr": "خطّا النسخ والثلث بالقلم القصبي.",
+   "slug": "arabic-calligraphy"
+  },
+  {
+   "id": 31,
+   "en": "French",
+   "ar": "الفرنسية",
+   "cat": 3,
+   "descEn": "Everyday French and DELF preparation.",
+   "descAr": "الفرنسية اليومية والتحضير لاختبار DELF.",
+   "slug": "french"
+  },
+  {
+   "id": 32,
+   "en": "Turkish",
+   "ar": "التركية",
+   "cat": 3,
+   "descEn": "Speak simple Turkish in a few weeks.",
+   "descAr": "تحدّث التركية البسيطة خلال أسابيع.",
+   "slug": "turkish"
+  },
+  {
+   "id": 33,
+   "en": "Singing",
+   "ar": "الغناء",
+   "cat": 4,
+   "descEn": "Breathing, pitch and vocal warm-ups.",
+   "descAr": "التنفس وضبط الطبقة وتمارين الإحماء الصوتي.",
+   "slug": "singing"
+  },
+  {
+   "id": 34,
+   "en": "Project management",
+   "ar": "إدارة المشاريع",
+   "cat": 5,
+   "descEn": "Plan, prioritise and deliver with agile.",
+   "descAr": "خطّط ورتّب الأولويات وسلّم بأسلوب Agile.",
+   "slug": "project-management"
+  },
+  {
+   "id": 35,
+   "en": "Content writing",
+   "ar": "كتابة المحتوى",
+   "cat": 5,
+   "descEn": "Clear writing for blogs, products and social.",
+   "descAr": "كتابة واضحة للمدونات والمنتجات ومواقع التواصل.",
+   "slug": "content-writing"
+  },
+  {
+   "id": 36,
+   "en": "Sushi",
+   "ar": "السوشي",
+   "cat": 6,
+   "descEn": "Rice, rolling and knife basics.",
+   "descAr": "الأرز واللف وأساسيات استخدام السكين.",
+   "slug": "sushi"
+  },
+  {
+   "id": 37,
+   "en": "Meal prep",
+   "ar": "تحضير الوجبات",
+   "cat": 6,
+   "descEn": "Healthy weekly planning and batch cooking.",
+   "descAr": "تخطيط أسبوعي صحي وطبخ بكميات.",
+   "slug": "meal-prep"
+  },
+  {
+   "id": 38,
+   "en": "Running",
+   "ar": "الجري",
+   "cat": 7,
+   "descEn": "From your first 5K to a half marathon.",
+   "descAr": "من أول 5 كم إلى نصف الماراثون.",
+   "slug": "running"
+  },
+  {
+   "id": 39,
+   "en": "Boxing",
+   "ar": "الملاكمة",
+   "cat": 7,
+   "descEn": "Footwork, combinations and conditioning.",
+   "descAr": "حركة القدمين واللكمات المركّبة واللياقة.",
+   "slug": "boxing"
+  },
+  {
+   "id": 40,
+   "en": "Videography",
+   "ar": "التصوير المرئي",
+   "cat": 8,
+   "descEn": "Shoot and edit short films on your phone.",
+   "descAr": "صوّر وحرّر أفلاماً قصيرة بهاتفك.",
+   "slug": "videography"
+  }
+ ],
+ "countries": [
+  {
+   "en": "Jordan",
+   "ar": "الأردن"
+  },
+  {
+   "en": "Egypt",
+   "ar": "مصر"
+  },
+  {
+   "en": "Saudi Arabia",
+   "ar": "السعودية"
+  },
+  {
+   "en": "UAE",
+   "ar": "الإمارات"
+  },
+  {
+   "en": "Lebanon",
+   "ar": "لبنان"
+  },
+  {
+   "en": "Spain",
+   "ar": "إسبانيا"
+  },
+  {
+   "en": "Germany",
+   "ar": "ألمانيا"
+  },
+  {
+   "en": "Canada",
+   "ar": "كندا"
+  },
+  {
+   "en": "UK",
+   "ar": "المملكة المتحدة"
+  },
+  {
+   "en": "Morocco",
+   "ar": "المغرب"
+  }
+ ],
+ "tz": [
+  "Asia/Amman",
+  "Africa/Cairo",
+  "Asia/Riyadh",
+  "Asia/Dubai",
+  "Asia/Beirut",
+  "Europe/Madrid",
+  "Europe/Berlin",
+  "America/Toronto",
+  "Europe/London",
+  "Africa/Casablanca"
+ ],
+ "langs": [
+  {
+   "en": "Arabic",
+   "ar": "العربية"
+  },
+  {
+   "en": "English",
+   "ar": "الإنجليزية"
+  },
+  {
+   "en": "French",
+   "ar": "الفرنسية"
+  },
+  {
+   "en": "Spanish",
+   "ar": "الإسبانية"
+  },
+  {
+   "en": "German",
+   "ar": "الألمانية"
+  }
+ ],
+ "users": [
+  {
+   "email": "omar.aloush1@skillswap.app",
+   "en": "Omar Aloush",
+   "ar": "عمر علوش",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 0,
+   "role": "Member"
+  },
+  {
+   "email": "layla.haddad2@skillswap.app",
+   "en": "Layla Haddad",
+   "ar": "ليلى حداد",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2023,
+   "c": 7,
+   "role": "Admin"
+  },
+  {
+   "email": "yusuf.mansour3@skillswap.app",
+   "en": "Yusuf Mansour",
+   "ar": "يوسف منصور",
+   "langs": [
+    0,
+    1,
+    3
+   ],
+   "since": 2024,
+   "c": 5,
+   "role": "Member"
+  },
+  {
+   "email": "noor.saleh4@skillswap.app",
+   "en": "Noor Saleh",
+   "ar": "نور صالح",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 3,
+   "role": "Member"
+  },
+  {
+   "email": "hassan.khoury5@skillswap.app",
+   "en": "Hassan Khoury",
+   "ar": "حسن خوري",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2022,
+   "c": 4,
+   "role": "Member"
+  },
+  {
+   "email": "mariam.nasser6@skillswap.app",
+   "en": "Mariam Nasser",
+   "ar": "مريم ناصر",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2022,
+   "c": 0,
+   "role": "Member"
+  },
+  {
+   "email": "khalid.farouk7@skillswap.app",
+   "en": "Khalid Farouk",
+   "ar": "خالد فاروق",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 2,
+   "role": "Member"
+  },
+  {
+   "email": "sara.darwish8@skillswap.app",
+   "en": "Sara Darwish",
+   "ar": "سارة درويش",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 1,
+   "role": "Member"
+  },
+  {
+   "email": "ahmed.hamdan9@skillswap.app",
+   "en": "Ahmed Hamdan",
+   "ar": "أحمد حمدان",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2022,
+   "c": 1,
+   "role": "Member"
+  },
+  {
+   "email": "dana.qasem10@skillswap.app",
+   "en": "Dana Qasem",
+   "ar": "دانة قاسم",
+   "langs": [
+    0,
+    2,
+    1
+   ],
+   "since": 2024,
+   "c": 9,
+   "role": "Member"
+  },
+  {
+   "email": "tariq.zahran11@skillswap.app",
+   "en": "Tariq Zahran",
+   "ar": "طارق زهران",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 3,
+   "role": "Member"
+  },
+  {
+   "email": "lina.suleiman12@skillswap.app",
+   "en": "Lina Suleiman",
+   "ar": "لينا سليمان",
+   "langs": [
+    1,
+    0
+   ],
+   "since": 2024,
+   "c": 8,
+   "role": "Member"
+  },
+  {
+   "email": "zaid.barakat13@skillswap.app",
+   "en": "Zaid Barakat",
+   "ar": "زيد بركات",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2022,
+   "c": 0,
+   "role": "Member"
+  },
+  {
+   "email": "huda.jaber14@skillswap.app",
+   "en": "Huda Jaber",
+   "ar": "هدى جابر",
+   "langs": [
+    0,
+    1,
+    4
+   ],
+   "since": 2023,
+   "c": 6,
+   "role": "Member"
+  },
+  {
+   "email": "faisal.awad15@skillswap.app",
+   "en": "Faisal Awad",
+   "ar": "فيصل عوض",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 2,
+   "role": "Member"
+  },
+  {
+   "email": "rania.shaheen16@skillswap.app",
+   "en": "Rania Shaheen",
+   "ar": "رانيا شاهين",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 5,
+   "role": "Member"
+  },
+  {
+   "email": "karim.odeh17@skillswap.app",
+   "en": "Karim Odeh",
+   "ar": "كريم عودة",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2022,
+   "c": 8,
+   "role": "Member"
+  },
+  {
+   "email": "salma.masri18@skillswap.app",
+   "en": "Salma Masri",
+   "ar": "سلمى المصري",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 1,
+   "role": "Member"
+  },
+  {
+   "email": "adam.aloush19@skillswap.app",
+   "en": "Adam Aloush",
+   "ar": "آدم علوش",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 4,
+   "role": "Member"
+  },
+  {
+   "email": "jana.haddad20@skillswap.app",
+   "en": "Jana Haddad",
+   "ar": "جنى حداد",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 7,
+   "role": "Member"
+  },
+  {
+   "email": "ibrahim.mansour21@skillswap.app",
+   "en": "Ibrahim Mansour",
+   "ar": "إبراهيم منصور",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2022,
+   "c": 0,
+   "role": "Member"
+  },
+  {
+   "email": "maya.saleh22@skillswap.app",
+   "en": "Maya Saleh",
+   "ar": "مايا صالح",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 3,
+   "role": "Member"
+  },
+  {
+   "email": "rami.khoury23@skillswap.app",
+   "en": "Rami Khoury",
+   "ar": "رامي خوري",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 6,
+   "role": "Member"
+  },
+  {
+   "email": "aya.nasser24@skillswap.app",
+   "en": "Aya Nasser",
+   "ar": "آية ناصر",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 9,
+   "role": "Member"
+  },
+  {
+   "email": "nasser.farouk25@skillswap.app",
+   "en": "Nasser Farouk",
+   "ar": "ناصر فاروق",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2022,
+   "c": 2,
+   "role": "Member"
+  },
+  {
+   "email": "reem.darwish26@skillswap.app",
+   "en": "Reem Darwish",
+   "ar": "ريم درويش",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 5,
+   "role": "Member"
+  },
+  {
+   "email": "sami.hamdan27@skillswap.app",
+   "en": "Sami Hamdan",
+   "ar": "سامي حمدان",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 8,
+   "role": "Member"
+  },
+  {
+   "email": "lama.qasem28@skillswap.app",
+   "en": "Lama Qasem",
+   "ar": "لمى قاسم",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 1,
+   "role": "Member"
+  },
+  {
+   "email": "bilal.zahran29@skillswap.app",
+   "en": "Bilal Zahran",
+   "ar": "بلال زهران",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2022,
+   "c": 4,
+   "role": "Member"
+  },
+  {
+   "email": "farah.suleiman30@skillswap.app",
+   "en": "Farah Suleiman",
+   "ar": "فرح سليمان",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 7,
+   "role": "Member"
+  },
+  {
+   "email": "majed.barakat31@skillswap.app",
+   "en": "Majed Barakat",
+   "ar": "ماجد بركات",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 0,
+   "role": "Member"
+  },
+  {
+   "email": "nada.jaber32@skillswap.app",
+   "en": "Nada Jaber",
+   "ar": "ندى جابر",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 3,
+   "role": "Member"
+  },
+  {
+   "email": "hamza.awad33@skillswap.app",
+   "en": "Hamza Awad",
+   "ar": "حمزة عوض",
+   "langs": [
+    0,
+    1,
+    2
+   ],
+   "since": 2022,
+   "c": 6,
+   "role": "Member"
+  },
+  {
+   "email": "yara.shaheen34@skillswap.app",
+   "en": "Yara Shaheen",
+   "ar": "يارا شاهين",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2023,
+   "c": 9,
+   "role": "Member"
+  },
+  {
+   "email": "ali.odeh35@skillswap.app",
+   "en": "Ali Odeh",
+   "ar": "علي عودة",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2024,
+   "c": 2,
+   "role": "Member"
+  },
+  {
+   "email": "dima.masri36@skillswap.app",
+   "en": "Dima Masri",
+   "ar": "ديما المصري",
+   "langs": [
+    0,
+    1
+   ],
+   "since": 2025,
+   "c": 5,
+   "role": "Member"
+  }
+ ],
+ "heads": {
+  "Software engineering student and React developer": "طالب هندسة برمجيات ومطوّر React",
+  "Machine learning engineer at a health-tech company": "مهندسة تعلّم آلي في شركة تقنيات صحية",
+  "Language teacher who lived six years in Madrid": "مدرّس لغات عاش ست سنوات في مدريد",
+  "Product designer and design-systems enthusiast": "مصممة منتجات وشغوفة بأنظمة التصميم",
+  "Session guitarist and home-studio producer": "عازف غيتار ومنتج موسيقي في استوديو منزلي",
+  "Arabic linguist and TEDx speaker coach": "لغوية عربية ومدرّبة متحدثين في TEDx",
+  "Finance lead who has pitched to 40+ investors": "مسؤول مالي قدّم عروضه لأكثر من 40 مستثمراً",
+  "Home chef sharing her grandmother's recipes": "طاهية منزلية تشارك وصفات جدّتها",
+  "Full-stack developer, eight years with React": "مطوّر برمجيات متكامل، ثماني سنوات مع React",
+  "Portrait photographer and Lightroom instructor": "مصوّرة بورتريه ومدرّبة Lightroom",
+  "Certified yoga and strength coach": "مدرّب يوغا وقوة معتمد",
+  "Brand designer and motion artist": "مصممة هويات بصرية وفنانة موشن",
+  "Conservatory-trained oud and piano player": "عازف عود وبيانو متخرج من المعهد الموسيقي",
+  "Growth marketer, fluent in German": "مسوّقة نمو تتقن الألمانية",
+  "Software developer who loves teaching beginners": "مطوّر برمجيات يحب تعليم المبتدئين",
+  "Designer focused on clean, usable products": "مصمم يركّز على منتجات بسيطة وسهلة الاستخدام",
+  "Language tutor with a conversation-first approach": "مدرّس لغات يعتمد على المحادثة أولاً",
+  "Musician teaching with songs you actually like": "موسيقي يعلّم من خلال الأغاني التي تحبها",
+  "Business coach for students and early founders": "مدرّب أعمال للطلاب ورواد الأعمال الجدد",
+  "Home cook sharing family recipes": "طاهٍ منزلي يشارك وصفات العائلة",
+  "Coach who makes training simple and safe": "مدرّب يجعل التمرين بسيطاً وآمناً",
+  "Photographer teaching light and composition": "مصوّر يعلّم الإضاءة والتكوين"
+ },
+ "reviews": {
+  "Patient, clear and well prepared. I learned more in one session than in a month of videos.": "صبور وواضح ومحضّر جيداً. تعلّمت في جلسة واحدة أكثر مما تعلّمته في شهر من الفيديوهات.",
+  "Great practical examples and a very friendly atmosphere. Booking again next week.": "أمثلة عملية رائعة وأجواء ودودة جداً. سأحجز مجدداً الأسبوع القادم.",
+  "Explained difficult ideas simply and gave me a clear plan to practise.": "شرح الأفكار الصعبة ببساطة وأعطاني خطة واضحة للتدريب.",
+  "Very knowledgeable and always on time. Highly recommended.": "متمكّن جداً وملتزم بالوقت دائماً. أنصح به بشدة.",
+  "Good session, a little rushed at the end but very helpful overall.": "جلسة جيدة، كانت سريعة قليلاً في النهاية لكنها مفيدة جداً.",
+  "Exactly what I needed. Came with exercises tailored to my level.": "تماماً ما كنت أحتاجه. جاء بتمارين تناسب مستواي.",
+  "Motivated and punctual learner. A pleasure to teach.": "متعلّم متحمّس وملتزم بالوقت. كان تدريسه متعة."
+ }
+}

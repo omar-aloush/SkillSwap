@@ -1,0 +1,61 @@
+@page
+@model IndexModel
+@{
+    var d = C.D; var me = C.Me; var heroImg = U.Has("hero-3d.png");
+    var members = d.Users.Count; var completed = d.Requests.Count(r => r.Status == "Completed");
+    var avg = d.Reviews.Count > 0 ? d.Reviews.Average(v => (double)v.Rating) : 0;
+}
+<section class="hero"><div class="wrap hero-in">
+    <div>
+        <div class="eyebrow">@C.T("greet", ("name", C.First(me)))</div>
+        <h1>@C.T("hero_t1") <span class="hl">@C.T("hero_t2")</span></h1>
+        <p class="lead">@C.T("hero_sub", ("n", members))</p>
+        <form class="bigsearch" role="search" action="/explore" method="get">@U.Icon("search")<input name="q" placeholder="@C.T("search_ph")" aria-label="@C.T("search_ph")" /><button class="btn filled lg">@C.T("search_btn")</button></form>
+        <div class="popular"><span>@C.T("popular")</span>@foreach (var i in new[] { 1, 9, 13, 25, 19 }) { <a class="chip sm" href="/explore?q=@Uri.EscapeDataString(C.L(K.Skill(i)))">@C.L(K.Skill(i))</a> }</div>
+    </div>
+    <div class="hero-art art3d" aria-hidden="true">
+        <div class="layer l0">@if (heroImg) { <img class="hero-img" src="/assets/hero-3d.png" alt="" draggable="false" /> } else { @U.Orb(300) }</div>
+        <div class="art-pill a2"><span class="okd">@U.Icon("check")</span><span><b style="display:block">@C.T("art_confirmed")</b><span class="muted small">@C.F(Model.Confirmed, "ddd, MMM d", "ddd d MMM") · @C.Tm(Model.Confirmed)</span></span></div>
+        <div class="art-pill a3">@U.Coin()<span><b>+@C.Nf(3)</b> <span class="muted">@C.T("art_earned")</span></span></div>
+        <div class="art-pill a4"><span class="stack">@foreach (var i in new[] { 2, 4, 5, 8, 10 }) { @U.Avatar(d.User(i), 32) }<span>+@C.Nf(Math.Max(0, members - 5))</span></span></div>
+    </div>
+</div></section>
+
+@if (Model.Next is var (s, r))
+{
+    var other = d.User(d.OtherParty(r));
+    <div class="wrap"><div class="nextbar">@U.DBox(r.SelectedStartDateTime)
+        <div class="grow"><div class="eyebrow">@C.T("next_session")</div><b style="font-size:17px">@C.L(K.Skill(d.Offer(r.UserSkillID)!.SkillID))</b> <span class="muted">@C.T("with") @C.Name(other)</span>
+            <div class="muted small">@C.DLong(r.SelectedStartDateTime) · @C.Tm(r.SelectedStartDateTime) – @C.Tm(r.SelectedEndDateTime)</div></div>
+        <a class="btn filled" href="@s.MeetingLink" target="_blank" rel="noreferrer">@U.Icon("video")@C.T("join")</a></div></div>
+}
+
+<section class="wrap sec"><div class="sec-h"><h2>@C.T("browse_cat")</h2></div>
+    <div class="cgrid">@foreach (var c in K.Cats)
+    {
+        <a class="ctile" style="--h:@c.H" href="/explore?cat=@c.Id">@U.Cat3D(c)<span><b>@C.L(c)</b><small>@C.Pl(Model.Others.Count(o => K.Skill(o.SkillID).Cat == c.Id), "teachers")</small></span></a>
+    }</div></section>
+<section class="wrap sec"><div class="sec-h"><h2>@C.T("top_teachers")</h2><a class="btn text" href="/explore">@C.T("see_all")@U.Icon("chev", "flip")</a></div>
+    <div class="ogrid">@foreach (var o in Model.Top) { @U.OfferCard(o) }</div></section>
+@if (Model.Recommended.Count > 0)
+{
+    <section class="wrap sec"><div class="sec-h"><div><h2>@C.T("rec")</h2><p class="muted">@C.T("rec_sub")</p></div><a class="btn text" href="/wishlist">@C.T("nav_wishlist")@U.Icon("chev", "flip")</a></div>
+        <div class="ogrid">@foreach (var o in Model.Recommended) { @U.OfferCard(o) }</div></section>
+}
+<section class="how"><div class="wrap"><h2>@C.T("how")</h2><p class="muted" style="margin-top:4px">@C.T("how_sub")</p>
+    <div class="steps">@for (var n = 1; n <= 3; n++)
+    {
+        var h = new[] { 220, 45, 150 }[n - 1];
+        <div class="step"><div class="num">@C.Nf(n)</div>
+            <div class="step-art" style="--h:@h">@if (U.Has($"step-{n}.png")) { <img src="/assets/step-@(n).png" alt="" draggable="false" /> } else { <span class="ic3 xl" style="--h:@h">@U.Icon(n == 1 ? "school" : "star")</span> }</div>
+            <h3>@C.T($"how{n}t")</h3><p>@C.T($"how{n}d")</p></div>
+    }</div></div></section>
+<section class="wrap sec"><div class="stats">
+    <div><b>@C.Nf(members)</b><span class="muted">@C.T("stat_members")</span></div>
+    <div><b>@C.Nf(K.Skills.Count)</b><span class="muted">@C.T("stat_skills")</span></div>
+    <div><b>@C.Nf(completed)</b><span class="muted">@C.T("stat_sessions")</span></div>
+    <div><b>@C.Rating(avg)</b><span class="muted">@C.T("stat_rating")</span></div>
+</div></section>
+<section class="wrap sec"><div class="cta"><div class="grow"><h2>@C.T("cta_t")</h2><p>@C.T("cta_d")</p></div>
+    <div class="cta-art" aria-hidden="true">@if (U.Has("cta-teach.png")) { <img src="/assets/cta-teach.png" alt="" draggable="false" /> } else { <span style="position:absolute;inset-inline-start:70px;top:30px">@U.Coin3D(84)</span> }</div>
+    <a class="btn white lg" href="/teaching">@C.T("cta_b")</a></div></section>

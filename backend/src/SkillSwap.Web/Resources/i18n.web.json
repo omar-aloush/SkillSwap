@@ -1,0 +1,8 @@
+{
+ "tz_your": ["Times are shown in your time zone ({tz})", "الأوقات معروضة بتوقيتك ({tz})"],
+ "today": ["today", "اليوم"], "yesterday": ["yesterday", "أمس"], "days_ago": ["{n} days ago", "قبل {n} يوم"], "tomorrow": ["tomorrow", "غداً"],
+ "db_mode": ["Connected to SQL Server", "متصل بقاعدة بيانات SQL Server"], "db_mode_d": ["Every page reads and writes the SkillSwap database through C# services and stored procedures.", "كل صفحة تقرأ وتكتب في قاعدة بيانات SkillSwap عبر خدمات C# والإجراءات المخزّنة."],
+ "demo_fill": ["Pick an account to fill in its e-mail", "اختر حساباً لتعبئة بريده الإلكتروني"],
+ "not_found_t": ["Page not found", "الصفحة غير موجودة"], "not_found_d": ["The page you asked for does not exist.", "الصفحة التي طلبتها غير موجودة."], "back_home": ["Back to home", "العودة للرئيسية"],
+ "error_t": ["Something went wrong", "حدث خطأ ما"], "close": ["Close", "إغلاق"], "requested_snack": ["Request sent", "تم إرسال الطلب"]
+}

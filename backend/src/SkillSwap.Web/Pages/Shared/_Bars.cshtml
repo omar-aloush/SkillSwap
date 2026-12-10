@@ -1,0 +1,13 @@
+@model BarChart
+@{
+    var max = Math.Max(1, Model.Rows.SelectMany(r => r.Values).DefaultIfEmpty(0).Max());
+}
+<div class="chart" role="img" aria-label="@string.Join(", ", Model.Series.Select(s => s.Label))">
+    @foreach (var r in Model.Rows)
+    {
+        <div class="col"><div class="bars">@for (var i = 0; i < Model.Series.Count; i++)
+        { <span class="bar" style="--c:@Model.Series[i].Color;height:@((r.Values[i] * 100.0 / max).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%" title="@Model.Series[i].Label: @C.Nf(r.Values[i])"></span> }</div>
+            <span class="lbl">@C.Fd(DateOnly.ParseExact(r.Month + "-01", "yyyy-MM-dd"), "MMM")</span></div>
+    }
+</div>
+<div class="legend">@foreach (var s in Model.Series) { <span><i style="--c:@s.Color"></i>@s.Label</span> }</div>

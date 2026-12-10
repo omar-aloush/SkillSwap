@@ -1,0 +1,47 @@
+@page "/admin"
+@model AdminModel
+@{
+    ViewData["Title"] = C.T("nav_admin");
+    var d = C.D; var total = d.Users.Sum(u => u.CreditBalance);
+}
+<div class="wrap page">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_admin")</h1><p class="muted">@C.T("admin_sub")</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/reports?tab=platform">@U.Icon("chart")@C.T("nav_reports")</a><a class="btn filled" href="/admin?add=true">@U.Icon("padd")@C.T("add_admin")</a></div></div>
+    <div class="kpis">
+        <div class="kpi"><div class="l">@C.T("members")</div><b>@C.Nf(d.Users.Count)</b></div>
+        <div class="kpi"><div class="l">@C.T("in_circ")</div><b>@U.Coin()@C.Nf(total)</b></div>
+        <div class="kpi"><div class="l">@C.T("pending_all")</div><b>@C.Nf(d.Requests.Count(r => r.Status == "Pending"))</b></div>
+    </div>
+    <div class="panel" style="margin-top:24px"><div style="overflow-x:auto"><table class="table"><thead><tr><th>@C.T("members")</th><th>@C.T("email")</th><th>@C.T("country")</th><th>@C.T("role")</th><th class="end">@C.T("balance")</th><th></th></tr></thead>
+        <tbody>@foreach (var u in d.Users)
+        {
+            <tr><td><span class="who">@U.Avatar(u, 30)@C.Name(u)</span></td><td class="muted">@u.Email</td><td>@C.Country(u.Country)</td><td><span class="status s-Cancelled">@u.Role</span></td>
+                <td class="end">@U.Credit(u.CreditBalance)</td><td class="end"><a class="btn sm" href="/admin?adjust=@u.UserID">@U.Icon("edit")@C.T("adjust")</a></td></tr>
+        }</tbody></table></div></div>
+</div>
+@if (Model.AdjustUser is int uid && d.User(uid) is { } target)
+{
+    <a class="scrim" href="/admin" aria-label="@C.T("close")"></a>
+    <div class="dialog" role="dialog" aria-modal="true"><form method="post" asp-page-handler="Adjust" asp-route-uid="@uid" novalidate>
+        <h2>@C.T("adjust_t", ("name", C.Name(target)))</h2><p class="muted">@C.T("balance"): @U.Credit(target.CreditBalance)</p>
+        <div class="field"><label for="aa">@C.T("amount_pm")</label><input id="aa" name="Amount" class="inp @Model.Bad("amount")" type="number" inputmode="numeric" value="@Model.Amount" />@if (Model.Err("amount") is { } e1) { <div class="err" role="alert">@e1</div> }</div>
+        <div class="field"><label for="ar">@C.T("reason")</label><input id="ar" name="Reason" class="inp @Model.Bad("reason")" maxlength="200" value="@Model.Reason" />@if (Model.Err("reason") is { } e2) { <div class="err" role="alert">@e2</div> }</div>
+        <div class="d-act"><a class="btn text" href="/admin">@C.T("cancel")</a><button class="btn filled">@C.T("adjust")</button></div>
+    </form></div>
+}
+@if (Model.Add)
+{
+    var a = Model.A;
+    <a class="scrim" href="/admin" aria-label="@C.T("close")"></a>
+    <div class="dialog" role="dialog" aria-modal="true"><form method="post" asp-page-handler="CreateAdmin" novalidate>
+        <h2>@C.T("add_admin")</h2><p class="muted">@C.T("add_admin_d")</p>
+        <div class="frow">
+            <div class="field"><label for="nf">@C.T("first_name")</label><input id="nf" name="A.First" class="inp @Model.Bad("first")" value="@a.First" />@if (Model.Err("first") is { } e1) { <div class="err" role="alert">@e1</div> }</div>
+            <div class="field"><label for="nl">@C.T("last_name")</label><input id="nl" name="A.Last" class="inp @Model.Bad("last")" value="@a.Last" />@if (Model.Err("last") is { } e2) { <div class="err" role="alert">@e2</div> }</div>
+        </div>
+        <div class="field"><label for="ne">@C.T("email")</label><input id="ne" name="A.Email" class="inp @Model.Bad("email")" type="email" autocomplete="off" value="@a.Email" />@if (Model.Err("email") is { } e3) { <div class="err" role="alert">@e3</div> }</div>
+        <div class="field"><label for="np">@C.T("password")</label><input id="np" name="A.Password" class="inp @Model.Bad("password")" type="password" autocomplete="new-password" />@if (Model.Err("password") is { } e4) { <div class="err" role="alert">@e4</div> }</div>
+        <div class="field"><label for="nc">@C.T("country")</label><select id="nc" name="A.Country" class="inp">@for (var i = 0; i < K.Countries.Count; i++) { <option value="@i" selected="@(a.Country == i)">@C.L(K.Countries[i])</option> }</select></div>
+        <div class="d-act"><a class="btn text" href="/admin">@C.T("cancel")</a><button class="btn filled">@U.Icon("padd")@C.T("create")</button></div>
+    </form></div>
+}

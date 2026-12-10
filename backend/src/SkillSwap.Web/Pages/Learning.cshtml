@@ -1,0 +1,64 @@
+@page "/learning"
+@model LearningModel
+@using Microsoft.AspNetCore.Html
+@{
+    ViewData["Title"] = C.T("nav_learning");
+    var d = C.D; var me = d.MeId; var tab = Model.Tab;
+    var ses = d.SessionsOf(true).ToList();
+    var up = ses.Where(x => x.S.SessionStatus == "Scheduled").OrderBy(x => x.R.SelectedStartDateTime).ToList();
+    var past = ses.Where(x => x.S.SessionStatus == "Completed").OrderByDescending(x => x.R.SelectedStartDateTime).ToList();
+    var rq = d.Requests.Where(r => r.RequesterID == me && (r.Status is "Pending" or "Declined" or "Cancelled")).OrderByDescending(r => r.CreatedAt).ToList();
+    void Item(RequestRow r, Func<object?, IHtmlContent> actions)
+    {
+        var o = d.Offer(r.UserSkillID)!; var sk = K.Skill(o.SkillID); var u = d.User(r.ReceiverID);
+        <div class="sitem">@U.DBox(r.SelectedStartDateTime)@U.Thumb(sk, true)
+            <div class="sbody"><div class="eyebrow">@C.L(K.Cat(sk.Cat))</div><h3>@C.L(sk)</h3>
+                <div class="who">@U.Avatar(u, 24)<span>@C.T("with") <a href="/teacher/@r.ReceiverID">@C.Name(u)</a></span></div>
+                <div class="sinfo">@U.Icon("clock")@C.Tm(r.SelectedStartDateTime) – @C.Tm(r.SelectedEndDateTime) · @C.Pl((r.SelectedEndDateTime - r.SelectedStartDateTime).TotalHours, "hours") · @U.Credit(r.Credits)</div></div>
+            <div class="sact">@actions(null)</div></div>
+    }
+}
+<div class="wrap page">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_learning")</h1><p class="muted">@C.T("learning_sub")</p></div></div>
+    <div class="tabs" role="tablist">@foreach (var (k, n) in new[] { ("upcoming", up.Count), ("requests", rq.Count), ("past", past.Count) })
+    { <a role="tab" aria-selected="@(tab == k ? "true" : "false")" class="@(tab == k ? "on" : "")" href="/learning?tab=@k">@C.T(k)<span class="n">@C.Nf(n)</span></a> }</div>
+    <div class="slist">
+        @if (tab == "upcoming")
+        {
+            if (up.Count == 0) { @U.Empty(C.T("empty_up"), C.T("empty_up_d"), action: new HtmlString($"<a class=\"btn filled\" href=\"/explore\">{C.T("find_teacher")}</a>")) }
+            foreach (var (s, r) in up)
+            {
+                Item(r, @<text>@U.Status("Accepted")<button class="btn text sm" data-copy="@s.MeetingLink" data-done="@C.T("link_copied")">@U.Icon("link")@C.T("copy_link")</button>
+                    <form class="inline" method="post" asp-page-handler="Complete" asp-route-rid="@r.RequestID" asp-route-tab="@tab"><button class="btn sm">@U.Icon("check")@C.T("mark_complete")</button></form>
+                    <form class="inline" method="post" asp-page-handler="Cancel" asp-route-rid="@r.RequestID" asp-route-tab="@tab"><button class="btn danger sm">@C.T("cancel")</button></form>
+                    <a class="btn filled sm" href="@s.MeetingLink" target="_blank" rel="noreferrer">@U.Icon("video")@C.T("join")</a></text>);
+            }
+        }
+        @if (tab == "requests")
+        {
+            if (rq.Count == 0) { @U.Empty(C.T("empty_req"), C.T("empty_req_d"), "swap") }
+            foreach (var r in rq)
+            {
+                Item(r, @<text>@U.Status(r.Status)
+                    @if (r.Status == "Pending") { <form class="inline" method="post" asp-page-handler="Cancel" asp-route-rid="@r.RequestID" asp-route-tab="@tab"><button class="btn danger sm">@C.T("cancel_req")</button></form> }
+                    else { <a class="btn sm" href="/teacher/@r.ReceiverID">@C.T("book_again")</a> }</text>);
+            }
+        }
+        @if (tab == "past")
+        {
+            if (past.Count == 0) { @U.Empty(C.T("empty_past"), C.T("empty_up_d")) }
+            foreach (var (s, r) in past)
+            {
+                var v = d.Reviews.FirstOrDefault(x => x.RequestID == r.RequestID && x.ReviewerID == me && x.RevieweeID == r.ReceiverID);
+                Item(r, @<text>@if (v is not null) { <span class="muted small">@C.T("you_rated")</span>@U.RvStars(v.Rating) }
+                    else { <a class="btn tonal sm" href="/learning?tab=past&review=@r.RequestID">@U.Icon("star")@C.T("rate")</a> }
+                    <a class="btn sm" href="/teacher/@r.ReceiverID?o=@r.UserSkillID">@C.T("book_again")</a></text>);
+            }
+        }
+    </div>
+</div>
+@if (Model.Review is int rid && d.Request(rid) is { } rr)
+{
+    var dlg = new ReviewDialog(rr, $"/learning?tab={tab}", Model.Err("text") ?? Model.Err("stars"));
+    <partial name="_ReviewDialog" model="dlg" />
+}

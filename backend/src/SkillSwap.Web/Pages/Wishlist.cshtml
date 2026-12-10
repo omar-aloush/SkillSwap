@@ -1,0 +1,37 @@
+@page "/wishlist"
+@model WishlistModel
+@{
+    ViewData["Title"] = C.T("nav_wishlist");
+    var d = C.D; var mine = d.Wanted.ToList();
+    var saved = C.Saved.Select(id => d.Offers.FirstOrDefault(o => o.UserID == id)).OfType<OfferRow>().ToList();
+}
+<div class="wrap page">
+    <div class="sec-h" style="margin:0"><div><h1 style="font-size:34px">@C.T("nav_wishlist")</h1><p class="muted">@C.T("wish_sub")</p></div><a class="btn filled" href="/wishlist?add=true">@U.Icon("add")@C.T("wish_add")</a></div>
+    <div class="slist" style="margin-top:24px">
+        @if (mine.Count == 0) { @U.Empty(C.T("wish_empty"), C.T("wish_empty_d"), "favo") }
+        @for (var i = 0; i < mine.Count; i++)
+        {
+            var w = mine[i]; var s = K.Skill(w.SkillID); var offers = d.Offers.Where(o => o.SkillID == s.Id && o.UserID != d.MeId).ToList();
+            <div class="sitem"><span class="num" style="margin:0">@C.Nf(i + 1)</span>@U.Cat3D(K.Cat(s.Cat))
+                <div class="sbody"><div class="eyebrow">@C.L(K.Cat(s.Cat))</div><h3>@C.L(s)</h3><div class="muted small">@C.Pl(offers.Count, "teachers")@if (offers.Count > 0) { <text> · @C.T("from") </text>@U.Credit(offers.Min(o => o.RequiredCredits)) }</div></div>
+                <div class="sact"><a class="btn filled sm" href="/explore?q=@Uri.EscapeDataString(C.L(s))">@C.T("find")</a>
+                    <form class="inline" method="post" asp-page-handler="Move" asp-route-skill="@s.Id" asp-route-dir="-1"><button class="ibtn" disabled="@(i == 0)" aria-label="@C.T("move_up")">@U.Icon("chev", "rot-up")</button></form>
+                    <form class="inline" method="post" asp-page-handler="Move" asp-route-skill="@s.Id" asp-route-dir="1"><button class="ibtn" disabled="@(i == mine.Count - 1)" aria-label="@C.T("move_down")">@U.Icon("chev", "rot-down")</button></form>
+                    <form class="inline" method="post" asp-page-handler="Remove" asp-route-skill="@s.Id"><button class="ibtn" aria-label="@C.T("remove")">@U.Icon("del")</button></form></div></div>
+        }
+    </div>
+    @if (saved.Count > 0) { <section class="sec"><div class="sec-h"><h2>@C.T("saved_teachers")</h2></div><div class="ogrid">@foreach (var o in saved) { @U.OfferCard(o) }</div></section> }
+</div>
+@if (Model.Add)
+{
+    var taken = mine.Select(w => w.SkillID).ToHashSet(); var q = (Model.Q ?? "").Trim().ToLowerInvariant();
+    var list = K.Skills.Where(s => !taken.Contains(s.Id) && (s.En + s.Ar).ToLowerInvariant().Contains(q)).ToList();
+    <a class="scrim" href="/wishlist" aria-label="@C.T("close")"></a>
+    <div class="dialog" role="dialog" aria-modal="true"><h2>@C.T("pick_skill")</h2>
+        <form method="get" action="/wishlist" class="field"><input type="hidden" name="add" value="true" /><input name="q" class="inp" value="@Model.Q" placeholder="@C.T("search_ph")" aria-label="@C.T("search_ph")" /></form>
+        <div class="olist" style="margin-top:12px;max-height:380px;overflow:auto">@foreach (var s in list)
+        {
+            <form method="post" asp-page-handler="Add" asp-route-skill="@s.Id"><button class="orow" style="width:100%">@U.Thumb(s)<span class="ot"><b>@C.L(s)</b><span class="muted small">@C.L(K.Cat(s.Cat))</span></span>@U.Icon("add")</button></form>
+        }</div>
+        <div class="d-act"><a class="btn text" href="/wishlist">@C.T("cancel")</a></div></div>
+}

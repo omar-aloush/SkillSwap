@@ -1,0 +1,36 @@
+@page "/explore"
+@model ExploreModel
+@{
+    ViewData["Title"] = C.T("nav_explore");
+    var q = Model.Q?.Trim() ?? "";
+    string CatUrl(int? c) { var p = new List<string>(); if (q.Length > 0) p.Add("q=" + Uri.EscapeDataString(q)); if (c is int i) p.Add("cat=" + i); return "/explore" + (p.Count > 0 ? "?" + string.Join('&', p) : ""); }
+    var title = q.Length > 0 ? $"{C.T("results_for")} “{q}”" : Model.Cat is int ci ? C.L(K.Cat(ci)) : C.T("explore_all");
+}
+<div class="wrap page">
+    @U.Crumbs((C.T("nav_home"), "/"), (C.T("nav_explore"), null))
+    <h1 style="font-size:34px">@title</h1>
+    <p class="muted">@C.Pl(Model.List.Count, "teachers")</p>
+    <div class="catbar">
+        <a class="chip @(Model.Cat is null ? "on" : "")" href="@CatUrl(null)">@C.T("all")</a>
+        @foreach (var c in K.Cats) { <a class="chip @(Model.Cat == c.Id ? "on" : "")" href="@CatUrl(c.Id)">@U.Icon(c.Icon)@C.L(c)</a> }
+    </div>
+    <form class="toolbar" method="get" action="/explore">
+        @if (q.Length > 0) { <input type="hidden" name="q" value="@q" /> }
+        @if (Model.Cat is int cc) { <input type="hidden" name="cat" value="@cc" /> }
+        <select name="price" class="fsel @(Model.Price > 0 ? "on" : "")" aria-label="price" data-autosubmit>
+            <option value="0">@C.T("any_price")</option>@foreach (var n in new[] { 2, 3, 4 }) { <option value="@n" selected="@(Model.Price == n)">@C.T("up_to", ("n", C.Pl(n, "credits")))</option> }</select>
+        <select name="rating" class="fsel @(Model.Rating > 0 ? "on" : "")" aria-label="rating" data-autosubmit>
+            <option value="0">@C.T("any_rating")</option>@foreach (var n in new[] { 4.5, 4.8 }) { <option value="@n.ToString(System.Globalization.CultureInfo.InvariantCulture)" selected="@(Model.Rating == n)">@C.T("rating_up", ("n", n))</option> }</select>
+        <select name="level" class="fsel @(!string.IsNullOrEmpty(Model.Level) ? "on" : "")" aria-label="level" data-autosubmit>
+            <option value="">@C.T("any_level")</option>@foreach (var l in Rules.Levels) { <option value="@l" selected="@(Model.Level == l)">@C.T("lv_" + l)</option> }</select>
+        <a class="chip @(Model.Week ? "on" : "")" href="@Model.WeekUrl" aria-pressed="@(Model.Week ? "true" : "false")">@U.Icon(Model.Week ? "check" : "event")@C.T("avail_week")</a>
+        @if (Model.Filtered) { <a class="btn text sm" href="/explore">@C.T("clear_filters")</a> }
+        <span class="spacer"></span><span class="muted small">@C.T("sort_by")</span>
+        <select name="sort" class="fsel" aria-label="sort" data-autosubmit>
+            @foreach (var (v, key) in new[] { ("rec", "sort_rec"), ("rating", "sort_rating"), ("price", "sort_price") }) { <option value="@v" selected="@(Model.Sort == v)">@C.T(key)</option> }</select>
+        @if (Model.Week) { <input type="hidden" name="week" value="true" /> }
+        <noscript><button class="btn sm">@C.T("search_btn")</button></noscript>
+    </form>
+    @if (Model.List.Count > 0) { <div class="ogrid">@foreach (var o in Model.List) { @U.OfferCard(o) }</div> }
+    else { @U.Empty(C.T("no_results"), C.T("no_results_d"), "search", new Microsoft.AspNetCore.Html.HtmlString($"<a class=\"btn filled\" href=\"/explore\">{C.T("clear_filters")}</a>")) }
+</div>

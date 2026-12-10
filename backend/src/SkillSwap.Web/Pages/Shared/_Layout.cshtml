@@ -1,0 +1,83 @@
+@{
+    var path = Context.Request.Path;
+    bool On(string p) => path.StartsWithSegments(p);
+    var here = Uri.EscapeDataString(U.Here);
+    var other = C.Ar ? "en" : "ar";
+}
+<!doctype html>
+<html lang="@C.Lang" dir="@(C.Ar ? "rtl" : "ltr")" data-theme="@C.Theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SkillSwap: trade skills with credits instead of money." />
+    <meta name="theme-color" content="#0b57d0" />
+    <title>@(ViewData["Title"] is string t ? $"{t} · SkillSwap" : "SkillSwap · " + C.T("tagline"))</title>
+    <link rel="icon" href="/assets/logo-3d.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@if (C.SignedIn)
+{
+    var me = C.Me; var pend = C.D.Incoming().Count(); var unread = C.D.Unread;
+    <header class="top"><div class="wrap top-in">
+        <a class="brand" href="/" aria-label="SkillSwap">@U.Brand()</a>
+        <nav class="links" aria-label="Main">
+            <a href="/explore" class="@(On("/explore") ? "on" : "")">@C.T("nav_explore")</a>
+            <a href="/learning" class="@(On("/learning") ? "on" : "")">@C.T("nav_learning")</a>
+            <a href="/teaching" class="@(On("/teaching") ? "on" : "")">@C.T("nav_teaching")@if (pend > 0) {<span class="cnt">@C.Nf(pend)</span>}</a>
+        </nav>
+        @if (path == "/") { <span class="spacer"></span> }
+        else { <form class="msearch" role="search" action="/explore" method="get">@U.Icon("search")<input name="q" value="@Context.Request.Query["q"]" placeholder="@C.T("search_ph")" aria-label="@C.T("search_ph")" /></form> }
+        <a class="lang" href="/prefs/lang/@other?r=@here" aria-label="Language">@U.Icon("globe")<span>@(C.Ar ? "English" : "العربية")</span></a>
+        <details class="dd"><summary class="ibtn" aria-label="@C.T("notifications")">@U.Icon("bell")@if (unread > 0) {<span class="bd">@C.Nf(Math.Min(unread, 9))</span>}</summary>
+            <div class="menu">
+                <div class="mh" style="display:flex;justify-content:space-between;align-items:center">@C.T("notifications")
+                    @if (unread > 0) { <form method="post" asp-antiforgery="true" action="/act/readall"><input type="hidden" name="r" value="@U.Here" /><button class="btn text sm">@C.T("mark_all")</button></form> }</div>
+                @foreach (var n in C.D.Notifications.Take(6))
+                {
+                    <form method="post" asp-antiforgery="true" action="/act/read"><input type="hidden" name="id" value="@n.NotificationID" /><input type="hidden" name="r" value="@C.NotifLink(n)" />
+                        <button class="mi">@if (n.IsRead) { @U.Icon(C.NotifIcon(n)) } else { <span class="ud"></span> }
+                            <span class="grow"><span style="display:block;font-weight:@(n.IsRead ? 400 : 600)">@C.NotifText(n)</span><span class="muted small">@C.Ago(n.CreatedAt)</span></span></button></form>
+                }
+                @if (!C.D.Notifications.Any()) { <div class="mi muted">@C.T("no_notif")</div> }
+                <div class="msep"></div><a class="mi" href="/notifications">@C.T("all_notifs")</a>
+            </div></details>
+        <a class="balpill" href="/wallet" title="@C.T("nav_wallet")">@U.Coin()@C.Nf(me.CreditBalance)</a>
+        <details class="dd"><summary class="avbtn" aria-label="Account">@U.Avatar(me, 34)</summary>
+            <div class="menu" style="width:300px">
+                <div class="mi" style="cursor:default">@U.Avatar(me, 40)<span><b style="display:block">@C.Name(me)</b><span class="muted small">@me.Email</span></span></div><div class="msep"></div>
+                <a class="mi" href="/teacher/@me.UserID">@U.Icon("person")@C.T("view_profile")</a>
+                <a class="mi" href="/wishlist">@U.Icon("favo")@C.T("nav_wishlist")</a>
+                <a class="mi" href="/wallet">@U.Icon("wallet")@C.T("nav_wallet")</a>
+                <a class="mi" href="/profile">@U.Icon("edit")@C.T("nav_profile")</a>
+                <a class="mi" href="/reports">@U.Icon("chart")@C.T("nav_reports")</a>
+                @if (C.IsAdmin) { <a class="mi" href="/admin">@U.Icon("shield")@C.T("nav_admin")</a> }
+                <a class="mi" href="/prefs/lang/@other?r=@here">@U.Icon("globe")@(C.Ar ? "English" : "العربية")</a>
+                <a class="mi" href="/prefs/theme/@(C.Theme == "dark" ? "light" : "dark")?r=@here">@U.Icon("moon")@(C.Theme == "dark" ? C.T("theme_light") : C.T("theme_dark"))</a>
+                <div class="msep"></div>
+                <form method="post" asp-antiforgery="true" action="/act/signout"><button class="mi">@U.Icon("logout")@C.T("signout")</button></form>
+            </div></details>
+    </div></header>
+}
+<main>@RenderBody()</main>
+@if (C.SignedIn)
+{
+    <footer><div class="wrap"><div class="fgrid">
+        <div><a class="brand" href="/">@U.Brand()</a><p class="muted" style="margin-top:12px;max-width:320px">@C.T("footer_tag")</p></div>
+        <div><h4>@C.T("f_platform")</h4><a href="/explore">@C.T("nav_explore")</a><a href="/teaching">@C.T("nav_teaching")</a><a href="/wallet">@C.T("nav_wallet")</a><a href="/reports">@C.T("nav_reports")</a></div>
+        <div><h4>@C.T("f_project")</h4><a href="/brand">@C.T("brand")</a><a>@C.T("team")</a><a>@C.T("database")</a></div>
+        <div><h4>@C.T("f_support")</h4><a>@C.T("help")</a><a>@C.T("privacy")</a><a>@C.T("terms")</a></div></div>
+        <div class="fbot"><span>@C.T("rights")</span><a class="lang" style="height:auto;padding:0" href="/prefs/lang/@other?r=@here">@U.Icon("globe")<span>@(C.Ar ? "English" : "العربية")</span></a></div>
+    </div></footer>
+    <nav class="bnav" aria-label="Main">
+        @foreach (var (to, icon, key) in new[] { ("/", "home", "nav_home"), ("/explore", "explore", "nav_explore"), ("/learning", "event", "nav_learning"), ("/teaching", "school", "nav_teaching"), ("/wallet", "wallet", "nav_wallet") })
+        { <a href="@to" class="@((to == "/" ? path == "/" : On(to)) ? "on" : "")">@U.Icon(icon)@C.T(key)</a> }
+    </nav>
+}
+@if (TempData["snack"] is string msg) { <div class="snack" role="status"><span>@msg</span></div> }
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

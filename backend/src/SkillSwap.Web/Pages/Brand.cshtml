@@ -1,0 +1,24 @@
+@page "/brand"
+@model BrandModel
+@{
+    ViewData["Title"] = C.T("brand");
+    var swatch = new[] { ("Swap Blue", "الأزرق الأساسي", "#0B57D0"), ("Deep Blue", "الأزرق الداكن", "#0842A0"), ("Sky", "السماوي", "#D3E3FD"), ("Coin Gold", "الذهبي", "#F6B400"),
+        ("Mint", "النعناعي", "#1EA672"), ("Coral", "المرجاني", "#FF6B57"), ("Ink", "الحبر", "#1F1F1F"), ("Paper", "الورقي", "#F8FAFD") };
+    var wm = U.Has("logo-wordmark.png") ? new Microsoft.AspNetCore.Html.HtmlString("<img src=\"/assets/logo-wordmark.png\" alt=\"SkillSwap\" style=\"height:52px;width:auto\" />") : new Microsoft.AspNetCore.Html.HtmlString($"<span class=\"wm\">{U.Mark()}SkillSwap</span>");
+}
+<div class="wrap page">
+    @U.Crumbs((C.T("nav_home"), "/"), (C.T("brand"), null))
+    <div class="bhero">@U.AppIcon(140)<div class="grow"><h1>SkillSwap</h1><p>@C.T("tagline")</p><p style="font-size:15px;margin-top:14px">@C.T("brand_sub")</p></div>
+        <div style="position:relative;width:180px;height:160px" aria-hidden="true"><span style="position:absolute;top:0;inset-inline-start:30px">@U.Orb(90, "#ffe27a", "#c47a00")</span>
+            <span style="position:absolute;bottom:0;inset-inline-start:0">@U.Coin3D(96)</span><span style="position:absolute;bottom:20px;inset-inline-end:0">@Ui.Cube(200, 70)</span></div></div>
+    <section class="bsec"><h2>@C.T("b_logo")</h2><p>@C.T("b_logo_d")</p><div class="bgrid">
+        <div class="btile">@wm<span class="muted small">@C.T("b_on_light")</span></div><div class="btile dark">@wm<span class="small" style="opacity:.7">@C.T("b_on_dark")</span></div>
+        <div class="btile blue">@wm<span class="small" style="opacity:.8">@C.T("b_on_brand")</span></div><div class="btile">@U.AppIcon(96)<span class="muted small">@C.T("b_app")</span></div></div></section>
+    <section class="bsec"><h2>@C.T("b_color")</h2><p>@C.T("b_color_d")</p><div class="bgrid">@foreach (var (e, a, h) in swatch)
+    { <button class="sw" data-copy="@h" data-done="@C.T("copied", ("c", h))"><i style="background:@h"></i><div><b>@(C.Ar ? a : e)</b><span>@h</span></div></button> }</div></section>
+    <section class="bsec"><h2>@C.T("b_type")</h2><p>@C.T("b_type_d")</p><div class="tyrow">
+        <div class="ty" dir="ltr" style="font-family:'DM Sans',sans-serif"><div class="big">Aa</div><h3 style="margin-top:12px">DM Sans</h3><div class="w">@for (var i = 0; i < 4; i++) { <span style="font-weight:@(400 + i * 100)">@(new[] { "Regular", "Medium", "Semibold", "Bold" }[i])</span> }</div></div>
+        <div class="ty" dir="rtl" style="font-family:'IBM Plex Sans Arabic',sans-serif"><div class="big">أب</div><h3 style="margin-top:12px">IBM Plex Sans Arabic</h3><div class="w">@for (var i = 0; i < 4; i++) { <span style="font-weight:@(400 + i * 100)">@(new[] { "عادي", "متوسط", "شبه عريض", "عريض" }[i])</span> }</div></div></div></section>
+    <section class="bsec"><h2>@C.T("b_3d")</h2><p>@C.T("b_3d_d")</p><div class="s3d">@foreach (var c in K.Cats) { @U.Cat3D(c) }@U.Coin3D(80)@U.Orb(80)@Ui.Cube(150, 70)</div>
+        <div class="rules"><div class="rule"><b>@U.Icon("check")@C.T("r1")</b></div><div class="rule"><b>@U.Icon("check")@C.T("r2")</b></div><div class="rule no"><b>@U.Icon("close")@C.T("r3")</b></div></div></section>
+</div>
