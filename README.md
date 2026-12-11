@@ -13,7 +13,17 @@ SkillSwap is a credit-based skill-sharing platform built with **C# ASP.NET Core 
 | `docs/diagrams/` | ER and schema diagrams (SVG), built from the real schema |
 | `docs/screens/` | 48 screenshots of the Razor Pages app (English, Arabic, dark theme, phone) |
 
-## Run it
+## Run it with Docker (easiest)
+
+Install Docker Desktop, then from this folder:
+
+    docker compose up --build
+
+The first start takes a few minutes: it downloads SQL Server, builds the app and loads the sample data. Then open http://localhost:5100.
+`docker compose down` stops everything and keeps the data; `docker compose down -v` also deletes the database so the next start begins with fresh sample data.
+If port 1433 or 5100 is already in use: `DB_PORT=1434 WEB_PORT=5200 docker compose up --build`.
+
+## Run it without Docker
 
 1. Create the database: restore `database/SkillSwap.bak` in SSMS, or run `01_schema.sql`, `02_seed_data.sql`, `03_queries.sql` in that order.
 2. Set the connection string in `backend/src/SkillSwap.Web/appsettings.Development.json`.

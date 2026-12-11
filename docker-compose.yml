@@ -1,0 +1,50 @@
+# SkillSwap: SQL Server + the Razor Pages app.
+#   docker compose up --build     then open http://localhost:5100
+#   docker compose down           stop (data is kept)
+#   docker compose down -v        stop and delete the database
+name: skillswap
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64            # SQL Server images are amd64 only (runs under emulation on Apple silicon)
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-SkillSwap#2026}
+    ports:
+      - "${DB_PORT:-1433}:1433"      # so you can also connect with SSMS / Azure Data Studio
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  db-init:                           # runs the three SQL scripts once, then exits
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-SkillSwap#2026}
+    volumes:
+      - ./database:/scripts:ro
+    entrypoint: ["/bin/bash", "/scripts/docker-init.sh"]
+    restart: "no"
+
+  web:
+    build: ./backend
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      ConnectionStrings__SkillSwap: "Server=db,1433;Database=SkillSwap;User Id=sa;Password=${SA_PASSWORD:-SkillSwap#2026};TrustServerCertificate=True;Encrypt=False"
+    ports:
+      - "${WEB_PORT:-5100}:8080"
+    restart: unless-stopped
+
+volumes:
+  sqldata:
